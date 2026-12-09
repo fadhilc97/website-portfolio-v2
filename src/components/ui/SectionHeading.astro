@@ -1,0 +1,108 @@
+---
+import Kicker from "./Kicker.astro";
+
+interface Props {
+  index: string;
+  title: string;
+  tone?: "paper" | "deep";
+  class?: string;
+}
+
+const { index, title, tone = "paper", class: className } = Astro.props;
+---
+
+<header
+  class:list={[
+    "section-heading",
+    tone === "deep" && "section-heading--deep",
+    className,
+  ]}
+>
+  <div class="section-heading__rail">
+    <Kicker index={index} label={title} tone={tone} />
+  </div>
+  <div class="section-heading__title">
+    <h2>{title}</h2>
+  </div>
+  <div class="section-heading__aside">
+    <slot />
+  </div>
+</header>
+
+<style>
+  .section-heading {
+    display: grid;
+    gap: var(--space-sm);
+    padding-top: var(--space-sm);
+    border-top: 1px solid var(--color-border);
+  }
+
+  .section-heading__title :global(h2) {
+    max-width: 20ch;
+    margin: 0;
+    color: inherit;
+  }
+
+  .section-heading__aside {
+    align-self: end;
+    text-wrap: pretty;
+  }
+
+  .section-heading__aside :global(p) {
+    max-width: var(--measure-lead);
+    margin: 0;
+  }
+
+  .section-heading--deep {
+    border-top-color: var(--color-border-on-deep);
+    color: var(--color-text-inverse);
+  }
+
+  .section-heading--deep .section-heading__aside {
+    color: var(--color-text-inverse-muted);
+  }
+
+  .section-heading--deep .section-heading__aside :global(a) {
+    color: var(--color-text-inverse);
+    text-decoration-color: var(--color-accent);
+  }
+
+  @media (min-width: 768px) {
+    .section-heading {
+      grid-template-columns: repeat(8, minmax(0, 1fr));
+      column-gap: var(--grid-gutter);
+      row-gap: var(--space-md);
+    }
+
+    .section-heading__rail {
+      grid-column: 1 / -1;
+    }
+
+    .section-heading__title {
+      grid-column: 1 / 5;
+    }
+
+    .section-heading__aside {
+      grid-column: 5 / -1;
+    }
+  }
+
+  @media (min-width: 1024px) {
+    .section-heading {
+      grid-template-columns: repeat(12, minmax(0, 1fr));
+      align-items: baseline;
+    }
+
+    .section-heading__rail {
+      grid-column: 1 / -1;
+    }
+
+    .section-heading__title {
+      grid-column: 3 / 9;
+    }
+
+    .section-heading__aside {
+      grid-column: 9 / 13;
+    }
+  }
+</style>

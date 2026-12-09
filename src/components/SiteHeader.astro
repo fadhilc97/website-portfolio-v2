@@ -1,0 +1,284 @@
+---
+import { site } from "../data/site";
+import Button from "./ui/Button.astro";
+import MobileDrawer from "./MobileDrawer.astro";
+---
+
+<header class="site-header" data-site-header>
+  <div class="container site-header__inner">
+    <a class="wordmark" href="/">Fadhil</a>
+
+    <nav class="site-nav" aria-label="Primary">
+      <ul class="site-nav__list">
+        {
+          site.nav.map((item) => (
+            <li>
+              <a class="site-nav__link" href={item.href} data-nav-link>
+                {item.label}
+              </a>
+            </li>
+          ))
+        }
+        <li>
+          <a
+            class="lang-switch"
+            href={site.languageSwitch.href}
+            hrefLang={site.languageSwitch.hrefLang}
+            lang={site.languageSwitch.hrefLang}
+          >
+            {site.languageSwitch.label}
+          </a>
+        </li>
+      </ul>
+
+      <Button
+        href={site.contact.href}
+        variant="primary"
+        arrow={false}
+        class="site-nav__contact"
+      >
+        {site.contact.label}
+      </Button>
+    </nav>
+
+    <button
+      class="menu-trigger"
+      type="button"
+      data-drawer-trigger
+      aria-controls="mobile-drawer"
+      aria-expanded="false"
+      aria-label="Toggle Menu"
+    >
+      <span class="menu-trigger__bar"></span>
+      <span class="menu-trigger__bar"></span>
+    </button>
+  </div>
+</header>
+
+<MobileDrawer
+  nav={site.nav}
+  contact={site.contact}
+  languageSwitch={site.languageSwitch}
+/>
+
+<style>
+  .site-header {
+    position: fixed;
+    inset: 0 0 auto;
+    z-index: var(--z-header);
+    height: var(--header-height-mobile);
+    border-bottom: 1px solid transparent;
+    transition: background-color var(--dur-base) var(--ease-out-expo),
+      border-color var(--dur-base) var(--ease-out-expo);
+  }
+
+  .site-header.is-scrolled {
+    background-color: rgb(250 247 241 / 0.98);
+    border-bottom-color: var(--color-border);
+  }
+
+  @supports (backdrop-filter: blur(12px)) {
+    .site-header.is-scrolled {
+      background-color: rgb(250 247 241 / 0.92);
+      -webkit-backdrop-filter: blur(12px);
+      backdrop-filter: blur(12px);
+    }
+  }
+
+  .site-header__inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-md);
+    height: 100%;
+  }
+
+  .wordmark {
+    color: var(--color-heading);
+    font-family: var(--font-display);
+    font-size: 24px;
+    font-weight: var(--weight-regular);
+    line-height: 1;
+    letter-spacing: -0.01em;
+    text-decoration: none;
+    transition: color var(--dur-fast) ease;
+  }
+
+  .wordmark:hover {
+    color: var(--color-action);
+  }
+
+  .site-nav {
+    display: none;
+    align-items: center;
+    gap: var(--space-lg);
+  }
+
+  .site-nav__list {
+    display: flex;
+    align-items: center;
+    gap: var(--space-md);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .site-nav__link {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    color: var(--color-text-muted);
+    font-family: var(--font-mono);
+    font-size: var(--text-label);
+    font-weight: var(--weight-medium);
+    line-height: var(--leading-label);
+    letter-spacing: var(--tracking-label);
+    text-decoration: none;
+    text-transform: uppercase;
+    transition: color var(--dur-base) var(--ease-out-expo);
+  }
+
+  .site-nav__link::after {
+    content: "";
+    position: absolute;
+    right: 0;
+    bottom: 6px;
+    left: 0;
+    height: 2px;
+    background-color: var(--color-accent);
+    transform: scaleX(0);
+    transform-origin: left center;
+    transition: transform var(--dur-base) var(--ease-out-expo);
+  }
+
+  .site-nav__link:hover,
+  .site-nav__link.is-active {
+    color: var(--color-text);
+  }
+
+  .site-nav__link:hover::after,
+  .site-nav__link.is-active::after {
+    transform: scaleX(1);
+  }
+
+  .lang-switch {
+    display: grid;
+    place-items: center;
+    min-width: 44px;
+    min-height: 44px;
+    padding-inline: var(--space-xs);
+    border: 1px solid var(--color-border-strong);
+    border-radius: var(--radius-xs);
+    color: var(--color-text-muted);
+    font-family: var(--font-mono);
+    font-size: var(--text-label);
+    font-weight: var(--weight-medium);
+    line-height: var(--leading-label);
+    letter-spacing: var(--tracking-label);
+    text-decoration: none;
+    transition: background-color var(--dur-base) var(--ease-out-expo),
+      color var(--dur-base) var(--ease-out-expo);
+  }
+
+  .lang-switch:hover {
+    background-color: var(--indigo-50);
+    color: var(--color-text);
+  }
+
+  .site-nav__contact {
+    margin-left: var(--space-2xs);
+  }
+
+  .menu-trigger {
+    display: grid;
+    place-items: center;
+    align-content: center;
+    gap: 6px;
+    width: 44px;
+    height: 44px;
+    color: var(--color-text);
+  }
+
+  .menu-trigger__bar {
+    display: block;
+    width: 20px;
+    height: 1.5px;
+    background-color: currentColor;
+    transition: transform var(--dur-base) var(--ease-out-expo);
+  }
+
+  .menu-trigger:hover .menu-trigger__bar:first-child {
+    transform: translateX(2px);
+  }
+
+  .menu-trigger:hover .menu-trigger__bar:last-child {
+    transform: translateX(-2px);
+  }
+
+  @media (min-width: 1024px) {
+    .site-header {
+      height: var(--header-height);
+    }
+
+    .site-nav {
+      display: flex;
+    }
+
+    .menu-trigger {
+      display: none;
+    }
+  }
+</style>
+
+<script>
+  const header = document.querySelector("[data-site-header]");
+
+  if (header) {
+    const syncHeader = () => {
+      header.classList.toggle("is-scrolled", window.scrollY > 24);
+    };
+
+    syncHeader();
+    window.addEventListener("scroll", syncHeader, { passive: true });
+  }
+
+  const links = Array.from(document.querySelectorAll("[data-nav-link]"));
+  const sections = Array.from(document.querySelectorAll("main section[id]"));
+
+  if (links.length > 0 && sections.length > 0) {
+    const setActive = (id) => {
+      links.forEach((link) => {
+        const isActive = link.hash === `#${id}` && id !== "";
+        link.classList.toggle("is-active", isActive);
+
+        if (isActive) {
+          link.setAttribute("aria-current", "location");
+        } else {
+          link.removeAttribute("aria-current");
+        }
+      });
+    };
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        const visible = entries.filter((entry) => entry.isIntersecting);
+        if (visible.length === 0) return;
+
+        const current = visible[0];
+        if (current) setActive(current.target.id);
+      },
+      { rootMargin: "-45% 0px -50% 0px", threshold: 0 },
+    );
+
+    sections.forEach((section) => observer.observe(section));
+
+    window.addEventListener(
+      "scroll",
+      () => {
+        if (window.scrollY < 80) setActive("");
+      },
+      { passive: true },
+    );
+  }
+</script>

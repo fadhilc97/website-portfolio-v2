@@ -1,0 +1,98 @@
+---
+import { site } from "../data/site";
+---
+
+<footer class="site-footer surface-deep">
+  <div class="container site-footer__inner">
+    <a class="site-footer__wordmark" href="/">{site.name}</a>
+
+    <a class="site-footer__email" href={`mailto:${site.email}`}>
+      {site.email}
+    </a>
+
+    <p class="site-footer__copy">{site.footer.copyright}</p>
+  </div>
+</footer>
+
+<style>
+  .site-footer {
+    border-top: 1px solid var(--color-border-on-deep);
+    background-color: var(--indigo-950);
+    color: var(--color-text-inverse);
+    padding-block: var(--space-2xl);
+  }
+
+  @media (max-width: 479px) {
+    .site-footer {
+      padding-bottom: calc(var(--space-2xl) + 72px);
+    }
+  }
+
+  .site-footer__inner {
+    display: grid;
+    gap: var(--space-md);
+  }
+
+  .site-footer__wordmark {
+    justify-self: start;
+    color: var(--color-text-inverse);
+    font-family: var(--font-display);
+    font-size: 28px;
+    font-weight: var(--weight-regular);
+    line-height: 1;
+    letter-spacing: -0.01em;
+    text-decoration: none;
+  }
+
+  .site-footer__email {
+    justify-self: start;
+    color: var(--color-text-inverse);
+    font-family: var(--font-mono);
+    font-size: var(--text-micro);
+    line-height: var(--leading-micro);
+    letter-spacing: var(--tracking-micro);
+    text-decoration-color: var(--color-accent);
+    text-underline-offset: 4px;
+  }
+
+  .site-footer__email:hover {
+    color: var(--color-text-inverse);
+    text-decoration-thickness: 2px;
+  }
+
+  .site-footer__copy {
+    max-width: none;
+    color: var(--color-text-inverse-muted);
+    font-size: var(--text-body-s);
+    line-height: var(--leading-body-s);
+  }
+
+  @media (min-width: 1024px) {
+    .site-footer {
+      padding-block: var(--space-3xl);
+    }
+  }
+
+  @media (min-width: 768px) {
+    .site-footer__inner {
+      grid-template-columns: repeat(12, minmax(0, 1fr));
+      align-items: center;
+      column-gap: var(--grid-gutter);
+      row-gap: var(--space-sm);
+    }
+
+    .site-footer__wordmark {
+      grid-column: 1 / 5;
+    }
+
+    .site-footer__email {
+      grid-column: 6 / 10;
+    }
+
+    .site-footer__copy {
+      grid-column: 10 / 13;
+      justify-self: end;
+      text-align: right;
+    }
+  }
+</style>

@@ -1,0 +1,39 @@
+---
+interface Props {
+  index: string;
+  label: string;
+  tone?: "paper" | "deep";
+  class?: string;
+}
+
+const { index, label, tone = "paper", class: className } = Astro.props;
+---
+
+<p
+  class:list={[
+    "kicker",
+    tone === "deep" && "kicker--deep",
+    className,
+  ]}
+>
+  <span aria-hidden="true">{index} — </span>{label}
+</p>
+
+<style>
+  .kicker {
+    margin: 0;
+    max-width: none;
+    color: var(--color-text-muted);
+    font-family: var(--font-mono);
+    font-size: var(--text-label);
+    font-weight: var(--weight-medium);
+    line-height: var(--leading-label);
+    letter-spacing: var(--tracking-label);
+    text-transform: none;
+    white-space: nowrap;
+  }
+
+  .kicker--deep {
+    color: var(--color-highlight);
+  }
+</style>

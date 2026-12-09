@@ -1,0 +1,222 @@
+/* ==========================================================================
+   Design tokens
+   Fadhil — Senior Software Engineer Portfolio
+   Source of truth: DESIGN.md (frontmatter tokens are normative)
+   ========================================================================== */
+
+:root {
+  /* ------------------------------------------------------------------------
+     Color — raw palettes
+     ------------------------------------------------------------------------ */
+
+  /* Brand — Indigo */
+  --indigo-50: #f1effb;
+  --indigo-100: #e2dff6;
+  --indigo-200: #c5bfed;
+  --indigo-300: #a09add;
+  --indigo-400: #6c63c9;
+  --indigo-500: #4b42b8;
+  --indigo-600: #3730aa;
+  --indigo-700: #2c2690;
+  --indigo-800: #221d74;
+  --indigo-900: #16115e;
+  --indigo-950: #0e0a3c;
+
+  /* Accent — Ember */
+  --ember-50: #fff2ed;
+  --ember-100: #ffe1d7;
+  --ember-300: #ff9d80;
+  --ember-500: #ff653f;
+  --ember-600: #e04e28;
+  --ember-700: #b93d1e;
+  --ember-900: #5e1e0e;
+
+  /* Support — Amber */
+  --amber-100: #fff1cf;
+  --amber-400: #ffc85c;
+  --amber-600: #c9902a;
+
+  /* Paper — warm neutrals */
+  --paper-0: #ffffff;
+  --paper-25: #faf7f1;
+  --paper-50: #f3efe7;
+  --paper-100: #e9e4d9;
+  --paper-200: #dbd5c8;
+  --paper-300: #c2bbac;
+
+  /* Ink text scale */
+  --ink: #211d3a;
+  --ink-muted: #5b5670;
+  --ink-subtle: #6b6580;
+  --ink-inverse: #faf7f1;
+  --ink-inverse-muted: #b9b4d6;
+
+  /* ------------------------------------------------------------------------
+     Color — semantic layer
+     ------------------------------------------------------------------------ */
+
+  --color-canvas: var(--paper-25);
+  --color-panel: var(--paper-50);
+  --color-panel-deep: var(--indigo-900);
+  --color-surface-raised: var(--paper-0);
+
+  --color-text: var(--ink);
+  --color-text-muted: var(--ink-muted);
+  --color-text-subtle: var(--ink-subtle);
+  --color-heading: var(--indigo-900);
+  --color-text-inverse: var(--ink-inverse);
+  --color-text-inverse-muted: var(--ink-inverse-muted);
+
+  --color-border: #e5e0d6;
+  --color-border-strong: var(--paper-200);
+  --color-border-on-deep: rgb(250 247 241 / 0.16);
+
+  --color-action: var(--indigo-600);
+  --color-action-hover: var(--indigo-500);
+  --color-action-pressed: var(--indigo-700);
+  --color-accent: var(--ember-500);
+  --color-accent-hover: var(--ember-600);
+  --color-accent-text: var(--ember-700);
+  --color-highlight: var(--amber-400);
+  --color-focus: var(--ember-500);
+  --color-focus-on-deep: var(--amber-400);
+  --color-selection: var(--indigo-100);
+  --color-selection-text: var(--indigo-900);
+
+  --color-disabled-surface: var(--paper-200);
+  --color-disabled-text: var(--paper-300);
+
+  /* ------------------------------------------------------------------------
+     Typography — families
+     ------------------------------------------------------------------------ */
+
+  --font-display: "Instrument Serif", Georgia, "Times New Roman", serif;
+  --font-ui: "Inter Tight Variable", "Inter Tight", system-ui, -apple-system,
+    "Segoe UI", sans-serif;
+  --font-mono: "JetBrains Mono Variable", "JetBrains Mono", ui-monospace,
+    SFMono-Regular, Menlo, monospace;
+
+  --weight-regular: 400;
+  --weight-medium: 500;
+  --weight-semibold: 600;
+
+  /* ------------------------------------------------------------------------
+     Typography — scale
+     ------------------------------------------------------------------------ */
+
+  --text-display-xl: clamp(3.25rem, 8.2vw, 8rem);
+  --leading-display-xl: 0.92;
+  --tracking-display-xl: -0.03em;
+
+  --text-display-l: clamp(2.5rem, 5.2vw, 4.75rem);
+  --leading-display-l: 0.98;
+  --tracking-display-l: -0.025em;
+
+  --text-display-m: clamp(1.875rem, 3vw, 3rem);
+  --leading-display-m: 1.06;
+  --tracking-display-m: -0.02em;
+
+  --text-quote: clamp(1.75rem, 3.4vw, 3.25rem);
+  --leading-quote: 1.16;
+  --tracking-quote: -0.015em;
+
+  --text-title: clamp(1.25rem, 1.5vw, 1.5rem);
+  --leading-title: 1.28;
+  --tracking-title: -0.01em;
+
+  --text-lead: clamp(1.125rem, 1.35vw, 1.375rem);
+  --leading-lead: 1.5;
+  --tracking-lead: 0em;
+
+  --text-body: 1.0625rem;
+  --leading-body: 1.7;
+  --tracking-body: 0em;
+
+  --text-body-s: 0.9375rem;
+  --leading-body-s: 1.6;
+  --tracking-body-s: 0em;
+
+  --text-label: 0.75rem;
+  --leading-label: 1.2;
+  --tracking-label: 0.14em;
+
+  --text-micro: 0.8125rem;
+  --leading-micro: 1.45;
+  --tracking-micro: 0.01em;
+
+  /* Measure */
+  --measure-body: 66ch;
+  --measure-lead: 48ch;
+  --measure-project: 58ch;
+
+  /* ------------------------------------------------------------------------
+     Spacing — 4px base grid
+     ------------------------------------------------------------------------ */
+
+  --space-3xs: 4px;
+  --space-2xs: 8px;
+  --space-xs: 12px;
+  --space-sm: 16px;
+  --space-md: 24px;
+  --space-lg: 32px;
+  --space-xl: 40px;
+  --space-2xl: 48px;
+  --space-3xl: 64px;
+  --space-4xl: 80px;
+  --space-5xl: 96px;
+  --space-6xl: 120px;
+  --space-7xl: 160px;
+
+  /* Semantic spacing */
+  --section-y: clamp(5rem, 9vw, 9.5rem);
+  --page-x: clamp(1.25rem, 5vw, 4.5rem);
+  --stack-sm: clamp(1rem, 1.6vw, 1.5rem);
+  --stack-md: clamp(1.5rem, 2.6vw, 2.5rem);
+  --stack-lg: clamp(2.5rem, 5vw, 4.5rem);
+
+  /* ------------------------------------------------------------------------
+     Layout
+     ------------------------------------------------------------------------ */
+
+  --container-max: 1360px;
+  --grid-columns: 12;
+  --grid-gutter: clamp(1rem, 2vw, 1.75rem);
+  --header-height: 72px;
+  --header-height-mobile: 64px;
+  --scroll-margin: 96px;
+
+  /* ------------------------------------------------------------------------
+     Shape
+     ------------------------------------------------------------------------ */
+
+  --radius-none: 0;
+  --radius-xs: 2px;
+  --radius-pill: 999px;
+
+  /* ------------------------------------------------------------------------
+     Elevation — tonal first, these two shadows only
+     ------------------------------------------------------------------------ */
+
+  --shadow-overlay: 0 24px 64px -24px rgb(22 17 94 / 0.35);
+  --shadow-fab: 0 10px 24px -10px rgb(22 17 94 / 0.45);
+
+  /* ------------------------------------------------------------------------
+     Motion
+     ------------------------------------------------------------------------ */
+
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --dur-fast: 140ms;
+  --dur-base: 220ms;
+  --dur-slow: 420ms;
+  --dur-reveal: 720ms;
+  --stagger: 80ms;
+
+  /* ------------------------------------------------------------------------
+     Layer order
+     ------------------------------------------------------------------------ */
+
+  --z-header: 100;
+  --z-drawer: 200;
+  --z-fab: 50;
+  --z-skip-link: 300;
+}

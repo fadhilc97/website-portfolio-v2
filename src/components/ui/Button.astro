@@ -1,0 +1,156 @@
+---
+interface Props {
+  href?: string;
+  variant?: "primary" | "solid" | "outline" | "outline-on-deep";
+  size?: "md" | "lg";
+  arrow?: boolean;
+  type?: "button" | "submit" | "reset";
+  target?: "_self" | "_blank";
+  disabled?: boolean;
+  ariaLabel?: string;
+  class?: string;
+}
+
+const {
+  href,
+  variant = "primary",
+  size = "md",
+  arrow = true,
+  type = "button",
+  target,
+  disabled = false,
+  ariaLabel,
+  class: className,
+} = Astro.props;
+
+const isLink = Boolean(href) && !disabled;
+const Tag = isLink ? "a" : "button";
+const rel = isLink && target === "_blank" ? "noopener noreferrer" : undefined;
+---
+
+<Tag
+  class:list={[
+    "btn",
+    `btn--${variant}`,
+    size === "lg" && "btn--lg",
+    className,
+  ]}
+  href={isLink ? href : undefined}
+  type={isLink ? undefined : type}
+  target={isLink ? target : undefined}
+  rel={rel}
+  disabled={isLink ? undefined : disabled}
+  aria-label={ariaLabel}
+>
+  <span class="btn__label"><slot /></span>
+  {
+    arrow && (
+      <svg
+        class="btn__arrow"
+        viewBox="0 0 24 24"
+        width="16"
+        height="16"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="1.5"
+        aria-hidden="true"
+        focusable="false"
+      >
+        <path d="M5 12h14M13 6l6 6-6 6" />
+      </svg>
+    )
+  }
+</Tag>
+
+<style>
+  .btn {
+    --btn-bg: transparent;
+    --btn-bg-hover: transparent;
+    --btn-fg: var(--color-text);
+    --btn-border: transparent;
+
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    min-height: 48px;
+    padding: 0 var(--space-md);
+    border: 1px solid var(--btn-border);
+    border-radius: var(--radius-xs);
+    background-color: var(--btn-bg);
+    color: var(--btn-fg);
+    font-family: var(--font-mono);
+    font-size: var(--text-label);
+    font-weight: var(--weight-medium);
+    line-height: 1;
+    letter-spacing: var(--tracking-label);
+    text-transform: uppercase;
+    text-decoration: none;
+    white-space: nowrap;
+    transition: background-color var(--dur-base) var(--ease-out-expo),
+      border-color var(--dur-base) var(--ease-out-expo),
+      color var(--dur-base) var(--ease-out-expo),
+      transform var(--dur-fast) var(--ease-out-expo);
+  }
+
+  .btn:hover {
+    background-color: var(--btn-bg-hover);
+  }
+
+  .btn:active {
+    transform: translateY(1px);
+  }
+
+  .btn__arrow {
+    flex: none;
+    transition: transform var(--dur-base) var(--ease-out-expo);
+  }
+
+  .btn:hover .btn__arrow {
+    transform: translateX(4px);
+  }
+
+  /* Primary — the page's one ember element */
+  .btn--primary {
+    --btn-bg: var(--color-accent);
+    --btn-bg-hover: var(--color-accent-hover);
+    --btn-fg: var(--indigo-900);
+  }
+
+  /* Solid — indigo fill for secondary conversion points */
+  .btn--solid {
+    --btn-bg: var(--color-action);
+    --btn-bg-hover: var(--color-action-hover);
+    --btn-fg: var(--paper-25);
+  }
+
+  /* Outline on paper */
+  .btn--outline {
+    --btn-bg: transparent;
+    --btn-bg-hover: var(--indigo-50);
+    --btn-fg: var(--color-text);
+    --btn-border: currentColor;
+  }
+
+  /* Outline on ink fields */
+  .btn--outline-on-deep {
+    --btn-bg: transparent;
+    --btn-bg-hover: rgb(250 247 241 / 0.08);
+    --btn-fg: var(--paper-25);
+    --btn-border: currentColor;
+    --focus-ring: var(--color-focus-on-deep);
+  }
+
+  .btn--lg {
+    min-height: 56px;
+  }
+
+  .btn:disabled {
+    --btn-bg: var(--color-disabled-surface);
+    --btn-fg: var(--color-disabled-text);
+    --btn-border: transparent;
+
+    cursor: not-allowed;
+    transform: none;
+  }
+</style>
