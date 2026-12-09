@@ -30,4 +30,37 @@ export const en = {
       },
     ],
   },
+  portfolio: {
+    title: "Featured Portfolio",
+    badge: "Case Study",
+    cta: "View Live Demo",
+    projects: [
+      {
+        title:
+          "Assessment System Digitalization: Project Readiness Index for Industrial Transformation",
+        description:
+          "An integrated custom system that digitalizes corporate assessment processes automatically, helping management map and accelerate industrial transformation.",
+        benefits: [
+          "Automatic, instant assessment calculations, replacing manual Excel computations.",
+          "Instant final report downloads in PDF format, eliminating manual editing in Word.",
+          "Centralized analytics dashboard to monitor industrial transformation readiness systematically.",
+        ],
+        href: "https://readiness.incit.org",
+        imageAlt: "Screenshot Project Readiness Index",
+      },
+      {
+        title:
+          "Residential Management Digitalization: Custom System for Rental Property Transactions",
+        description:
+          "This custom system helps automate records, making business operations more organized and transparent.",
+        benefits: [
+          "Real-time tracking of assets and room availability.",
+          "Centrally manage tenant information.",
+          "Automate payment history records to prevent calculation errors.",
+        ],
+        href: "https://kost-app.fadhildev.com",
+        imageAlt: "Screenshot Project Residential App",
+      },
+    ],
+  },
 } as const;

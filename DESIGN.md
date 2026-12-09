@@ -454,7 +454,7 @@ Every content section must use an offset, never a centered stack.
 |---|---|
 | **Hero** | H1 cols 1–9 (condensed, 3–4 lines at desktop). Right rail cols 10–12: lead, then the ember CTA. Rail top-aligns with the H1 cap height, not the block top. |
 | **Core Services** | Heading on the full-width top hairline, cols 1–8, subtitle cols 9–12 baseline-aligned to the heading. Rules run to the container edge; heading and row content share the same `--section-inset`. Below: 4 ledger rows, each `title (6 cols) · description (4 cols) · arrow (2 cols)`, separated by hairlines. Row hover paints a 2px ember rule on the left edge. |
-| **Featured Portfolio** | Full-bleed indigo field. Kicker and heading in paper. Two spreads — `7/5` split, image plate on the alternating side, text block vertically centered. Text block: badge (amber) → condensed H3 → description → 3-item benefit list with hairline ticks → outline CTA. Image plate: 4:3 frame, 1px `rgba(250,247,241,.16)` border, no radius, screenshot cropped to top. |
+| **Featured Portfolio** | Full-bleed indigo field, heading in paper with no kicker. Two spreads — `7/5` split, image plate on the alternating side, text block vertically centered. Text block: badge (amber) → condensed H3 → description → 3-item benefit list with paper hairline ticks → outline CTA. Image plate: 4:3 frame, 1px `rgba(250,247,241,.16)` border, no radius, screenshot anchored to the top. |
 | **Professional Workflow** | Kicker + heading on paper. 4 steps in a `2×2` matrix of open spans (no boxes): oversized condensed `01`–`04` in `indigo-200`, title `--text-title`, description `--text-body`, separated by one vertical hairline down the centre and one horizontal hairline per row. |
 | **About Me** | Portrait left (cols 1–5, 4:5 crop, square corners, 1px border, no neumorphic shadow). Right (cols 7–12): kicker, condensed quote with a hanging opening quote mark, bio at 66ch, then a hairline-topped contact row (`Email:` mono label + mail link with arrow). |
 | **Footer** | `indigo-950` ground. Single row: wordmark left, `© 2026 Fadhil. All rights reserved.` right, and the email as a quiet inverse link. ~160px desktop. |
@@ -652,7 +652,7 @@ Open layout, no container: `01` in condensed at `clamp(3rem, 4vw, 4.5rem)` at 25
 ## Appendix: Build Notes (not implementation)
 
 - Tokens live in `src/styles/tokens.css` (`:root`), consumed by `src/styles/global.css`; no Tailwind unless requested.
-- Component map: `BaseLayout`, `SiteHeader`, `MobileDrawer`, `Hero`, `SectionHeading`, `ServiceLedger`, `ProjectSpread`, `WorkflowGrid`, `AboutBlock`, `SiteFooter`, `WhatsAppFab`, `Button`, `Kicker`.
+- Component map: `BaseLayout`, `SiteHeader`, `MobileDrawer`, `Hero`, `SectionHeading`, `Services`, `Portfolio` (project spreads), `WorkflowGrid`, `AboutBlock`, `SiteFooter`, `WhatsAppFab`, `Button`, `Kicker`.
 - Data: `src/data/site.ts` (contact, nav), `src/data/projects.ts`, `src/i18n/{en,id}.ts` — every frozen string stored once.
 - Astro `<Image>` for the three PNGs (`project-readiness-index.png` is 2829×1472 / 1.2 MB and is the LCP risk).
 - `scroll-margin-top` replaces the JS scroll offset; the v1 `.nav-scrolled` dead class is dropped.
