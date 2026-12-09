@@ -460,7 +460,7 @@ Every content section must use an offset, never a centered stack.
 |---|---|
 | **Hero** | H1 cols 1–9 (condensed, 3–4 lines at desktop). Right rail cols 10–12: lead, then the ember CTA. Rail top-aligns with the H1 cap height, not the block top. |
 | **Core Services** | Heading on the full-width top hairline, cols 1–8, subtitle cols 9–12 baseline-aligned to the heading. Rules run to the container edge; heading and row content share the same `--section-inset`. Below: 4 ledger rows, each `title (6 cols) · description (4 cols) · arrow (2 cols)`, separated by hairlines. Row hover paints a 2px ember rule on the left edge. |
-| **Featured Portfolio** | Full-bleed indigo field, heading in paper with no kicker. Two spreads — `7/5` split, image plate on the alternating side, text block vertically centered. Text block: badge (amber) → condensed H3 → description → 3-item benefit list with paper hairline ticks → outline CTA. Image plate: 4:3 frame, 1px `rgba(250,247,241,.16)` border, no radius, screenshot anchored to the top. |
+| **Featured Portfolio** | Full-bleed indigo field, heading in paper with no kicker. Two spreads — `7/5` split, image plate on the alternating side, text block vertically centered. Text block: badge (amber) → condensed H3 → description → 3-item benefit list with paper hairline ticks → outline CTA. Image plate: natural-aspect frame on `paper-0`, 1px `rgba(250,247,241,.16)` outer border plus a 1px inner hairline, no radius, `object-fit: contain` so the full screenshot is preserved — no cropping. |
 | **Professional Workflow** | Heading on paper with no kicker. 4 steps in a `2×2` matrix of open spans (no boxes): oversized condensed `01`–`04` in `indigo-200`, title `--text-title`, description `--text-body`, separated by one vertical hairline down the centre and one horizontal hairline per row. |
 | **About Me** | Heading on paper with no kicker. Portrait left (cols 1–5, 4:5 crop, square corners, 1px border, no neumorphic shadow). Right (cols 7–12): condensed quote with a hanging opening quote mark, bio at 66ch, then a hairline-topped contact row (`Email:` mono label + mail link with arrow). |
 | **Footer** | `indigo-950` ground. Single row: wordmark left, `© 2026 Fadhil. All rights reserved.` right, and the email as a quiet inverse link. ~160px desktop. |
@@ -566,7 +566,7 @@ No card. Row structure: `Custom Internal Systems / Bespoke applications… / →
 - Title: condensed `--text-display-m` (30–48px), max 20ch.
 - Badge `Case Study`: amber fill, ink text, `--text-label`, radius 2px, padding `6px 10px`.
 - Benefit list: no ✓ glyphs. Each item gets a 1px top hairline and a mono index (`01`–`03`) or a 16px ember tick. Items at `--text-body`, `--space-sm` apart.
-- Image plate: no radius, 1px inverse hairline, `aspect-ratio: 4/3`, `object-fit: cover; object-position: top center`, inner 1px inset rule. On hover the image scales to `1.03` over 700ms `ease-out-expo`; the plate never moves.
+- Image plate: no radius, natural aspect (`height: auto`), `paper-0` ground, 1px inverse outer hairline (`rgba(250,247,241,.16)`) with a 1px inner inset rule in `--color-border`, `object-fit: contain`. The full screenshot is preserved — never cropped or scaled on hover — so logos, wordmarks, and sidebars remain visible at every width.
 - No card padding box; text and image sit directly on the ink field.
 
 ### Workflow step
