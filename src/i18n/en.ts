@@ -88,4 +88,11 @@ export const en = {
       },
     ],
   },
+  about: {
+    title: "About Me",
+    quote:
+      '"The best technology is the technology that grows with your business."',
+    bio: "With over 6 years of experience as a Software Engineer, I help business owners and SMEs bridge the gap between business needs and technological solutions. My focus is on building stable, secure, and industry-standard custom systems to ensure long-term efficiency. I prioritize technical integrity, in-depth analysis of your workflows, and system scalability to ensure it is ready to grow alongside your business in the future.",
+    emailLabel: "Email:",
+  },
 } as const;
