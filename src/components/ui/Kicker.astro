@@ -1,6 +1,6 @@
 ---
 interface Props {
-  index: string;
+  index?: string;
   label: string;
   tone?: "paper" | "deep";
   class?: string;
@@ -16,7 +16,7 @@ const { index, label, tone = "paper", class: className } = Astro.props;
     className,
   ]}
 >
-  <span aria-hidden="true">{index} — </span>{label}
+  {index && <span aria-hidden="true">{index} — </span>}{label}
 </p>
 
 <style>

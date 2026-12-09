@@ -8,13 +8,13 @@ importers:
 
   .:
     dependencies:
-      '@fontsource-variable/inter-tight':
+      '@fontsource/roboto':
         specifier: ^5.3.1
         version: 5.3.1
-      '@fontsource-variable/jetbrains-mono':
+      '@fontsource/roboto-condensed':
         specifier: ^5.3.1
         version: 5.3.1
-      '@fontsource/instrument-serif':
+      '@fontsource/roboto-mono':
         specifier: ^5.3.1
         version: 5.3.1
       astro:
@@ -222,14 +222,14 @@ packages:
   '@emnapi/wasi-threads@1.2.3':
     resolution: {integrity: sha512-ELEBe8PsLvvJ6QMr0zLt8ffvOHW/dc1m3CEzNMg7aJUv3bMaoDtw2TXyDAwkYBuroxxuHEwhRTLJSe5sya547g==}
 
-  '@fontsource-variable/inter-tight@5.3.1':
-    resolution: {integrity: sha512-+MF6IfFFDb20tp/oy9Cux6tGv363Li5ctAYrEuSiJHvyTDF18fWzBKRDBfCpo1XYe9qYo3KA3zjJT0q6xP5X9g==}
+  '@fontsource/roboto-condensed@5.3.1':
+    resolution: {integrity: sha512-uWz54LSphXgRPyJ4o/bDA7QVnBdj3YH9K9urRfq8FZBVFncwjQ2FZPJINlRp9BQyjsWv+PGvasxR2a8gKjcrOA==}
 
-  '@fontsource-variable/jetbrains-mono@5.3.1':
-    resolution: {integrity: sha512-vMT6GZLekHGSS+WxmiIcIiA7rStudDPKVMNezDVonS/8cVB12vyF0bhGAHWWBJuTq4c8VYf36/N+eMLhlPsQBg==}
+  '@fontsource/roboto-mono@5.3.1':
+    resolution: {integrity: sha512-yjxz2b7hK2UgC+cL2GTslEH5lQwSiG9kjryGvUek1lySCq/3Z04k4CqDeho0CAEo/v9zGDXK7HFZ/F3tt47HsA==}
 
-  '@fontsource/instrument-serif@5.3.1':
-    resolution: {integrity: sha512-Z1xRLMeqGfl774ebhwMG7LeOjheQVb/y8vonL7stYirkT/tKA506JJr2Pa0gwHBaiYMMf6CN+cw9bpPhBKdhHQ==}
+  '@fontsource/roboto@5.3.1':
+    resolution: {integrity: sha512-tkzW42hwQnrcWdr3yjZldgTslD3z9l8z93BE478r/hAWTDKoq4fZR6tgAaGVheYH8j+M/ffa8R8iaDPsau2fyw==}
 
   '@img/colour@1.1.0':
     resolution: {integrity: sha512-Td76q7j57o/tLVdgS746cYARfSyxk8iEfRxewL9h4OMzYhbW4TAcppl0mT4eyqXddh6L/jwoM75mo7ixa/pCeQ==}
@@ -1578,11 +1578,11 @@ snapshots:
       tslib: 2.9.1
     optional: true
 
-  '@fontsource-variable/inter-tight@5.3.1': {}
+  '@fontsource/roboto-condensed@5.3.1': {}
 
-  '@fontsource-variable/jetbrains-mono@5.3.1': {}
+  '@fontsource/roboto-mono@5.3.1': {}
 
-  '@fontsource/instrument-serif@5.3.1': {}
+  '@fontsource/roboto@5.3.1': {}
 
   '@img/colour@1.1.0':
     optional: true

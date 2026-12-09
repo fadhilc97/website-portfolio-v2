@@ -1,6 +1,6 @@
 ---
 name: Fadhil — Senior Software Engineer Portfolio
-description: Editorial, dossier-style portfolio for a senior software engineer — warm paper, deep indigo ink, one ember accent, oversized serif display type, and hairline rules instead of cards.
+description: Editorial, dossier-style portfolio for a senior software engineer — warm paper, deep indigo ink, one ember accent, oversized condensed display type, and hairline rules instead of cards.
 colors:
   indigo-50: "#F1EFFB"
   indigo-100: "#E2DFF6"
@@ -50,61 +50,61 @@ colors:
   selection: "#E2DFF6"
 typography:
   display-xl:
-    fontFamily: "Instrument Serif, Georgia, serif"
+    fontFamily: "Roboto Condensed, Arial Narrow, system-ui, sans-serif"
     fontSize: "clamp(3.25rem, 8.2vw, 8rem)"
     fontWeight: 400
     lineHeight: 0.92
     letterSpacing: "-0.03em"
   display-l:
-    fontFamily: "Instrument Serif, Georgia, serif"
+    fontFamily: "Roboto Condensed, Arial Narrow, system-ui, sans-serif"
     fontSize: "clamp(2.5rem, 5.2vw, 4.75rem)"
     fontWeight: 400
     lineHeight: 0.98
     letterSpacing: "-0.025em"
   display-m:
-    fontFamily: "Instrument Serif, Georgia, serif"
+    fontFamily: "Roboto Condensed, Arial Narrow, system-ui, sans-serif"
     fontSize: "clamp(1.875rem, 3vw, 3rem)"
     fontWeight: 400
     lineHeight: 1.06
     letterSpacing: "-0.02em"
   quote:
-    fontFamily: "Instrument Serif, Georgia, serif"
+    fontFamily: "Roboto Condensed, Arial Narrow, system-ui, sans-serif"
     fontSize: "clamp(1.75rem, 3.4vw, 3.25rem)"
     fontWeight: 400
     lineHeight: 1.16
     letterSpacing: "-0.015em"
   title:
-    fontFamily: "Inter Tight, system-ui, sans-serif"
+    fontFamily: "Roboto, system-ui, sans-serif"
     fontSize: "clamp(1.25rem, 1.5vw, 1.5rem)"
     fontWeight: 600
     lineHeight: 1.28
     letterSpacing: "-0.01em"
   lead:
-    fontFamily: "Inter Tight, system-ui, sans-serif"
+    fontFamily: "Roboto, system-ui, sans-serif"
     fontSize: "clamp(1.125rem, 1.35vw, 1.375rem)"
     fontWeight: 400
     lineHeight: 1.5
     letterSpacing: "0em"
   body:
-    fontFamily: "Inter Tight, system-ui, sans-serif"
+    fontFamily: "Roboto, system-ui, sans-serif"
     fontSize: "1.0625rem"
     fontWeight: 400
     lineHeight: 1.7
     letterSpacing: "0em"
   body-s:
-    fontFamily: "Inter Tight, system-ui, sans-serif"
+    fontFamily: "Roboto, system-ui, sans-serif"
     fontSize: "0.9375rem"
     fontWeight: 400
     lineHeight: 1.6
     letterSpacing: "0em"
   label:
-    fontFamily: "JetBrains Mono, ui-monospace, monospace"
+    fontFamily: "Roboto Mono, ui-monospace, monospace"
     fontSize: "0.75rem"
     fontWeight: 500
     lineHeight: 1.2
     letterSpacing: "0.14em"
   micro:
-    fontFamily: "JetBrains Mono, ui-monospace, monospace"
+    fontFamily: "Roboto Mono, ui-monospace, monospace"
     fontSize: "0.8125rem"
     fontWeight: 400
     lineHeight: 1.45
@@ -245,18 +245,18 @@ Frozen strings (must appear byte-identical in EN):
 
 Service titles, the two project titles/descriptions/benefit lists, all four workflow step titles/descriptions, the About quote and bio remain verbatim.
 
-**Allowed additions (design devices, not copy):** section index numerals `01`–`06`, hairline rules, arrows, the existing language switch, and a skip link. Numerals are decorative and must be `aria-hidden`. Any other new string requires approval.
+**Allowed additions (design devices, not copy):** hairline rules, arrows, the existing language switch, and a skip link. Decorative numerals must be `aria-hidden`. Any other new string requires approval.
 
 ### Creative thesis
 
-**One line:** an engineering dossier set by an editorial art director — warm paper, deep indigo ink, one hot ember accent, oversized serif headlines, and hairline rules instead of cards.
+**One line:** an engineering dossier set by an editorial art director — warm paper, deep indigo ink, one hot ember accent, oversized condensed headlines, and hairline rules instead of cards.
 
 **Why this world:** the subject is *custom systems that formalize messy business operations*. The visual equivalent is a printed prospectus: strict grid, numbered sections, generous margins, precise rules, nothing decorative that isn't structural. That reads as trustworthy and business-oriented, and it is the opposite of the v1 SaaS-card template.
 
 ### Signature moves (must appear on the page)
 
-1. **Editorial masthead hero** — H1 set left in large serif across ~9 columns, with a mono meta-rail on the right (`01 — Introduction` + the lead). No centered stack, no illustration.
-2. **Section index rail** — every section opens with a mono kicker (`02 — Core Services`) sitting on a full-bleed hairline.
+1. **Editorial masthead hero** — H1 set left in large condensed across ~9 columns, with a mono meta-rail on the right (the lead). No centered stack, no illustration.
+2. **Section rail** — every section opens on a full-bleed hairline; a mono kicker is optional and never repeats the heading.
 3. **Hairline service ledger** — services are four full-width horizontal rows separated by 1px rules, not four cards.
 4. **Ink spread** — the portfolio section is a full-bleed `#16115E` field with paper type and the two screenshots as framed plates; the page's one dramatic tonal break.
 5. **One accent, used like paint** — ember appears only on the primary CTA, arrow glyphs, focus rings, and the case-study badge. Nowhere as body text on light.
@@ -380,24 +380,24 @@ Paper + ink ≥ 85% of any viewport. Ember ≤ 5%, amber ≤ 5%, indigo fills �
 
 | Voice | Family | Weights | Role |
 |---|---|---|---|
-| Display | **Instrument Serif** (roman + italic) | 400 | H1, H2, H3, pull quote, oversized numerals |
-| Interface | **Inter Tight** | 400 / 500 / 600 | body, leads, buttons, labels, nav |
-| Technical | **JetBrains Mono** | 400 / 500 | kickers, indices, meta, URLs, email |
+| Display | **Roboto Condensed** | 400 | H1, H2, H3, pull quote, oversized numerals |
+| Interface | **Roboto** | 400 / 500 / 600 | body, leads, buttons, labels, nav |
+| Technical | **Roboto Mono** | 400 / 500 | kickers, indices, meta, URLs, email |
 
-Fallbacks: `Georgia, 'Times New Roman', serif` / `system-ui, -apple-system, 'Segoe UI', sans-serif` / `ui-monospace, SFMono-Regular, Menlo, monospace`.
+Fallbacks: `'Arial Narrow', system-ui, sans-serif` / `system-ui, -apple-system, 'Segoe UI', sans-serif` / `ui-monospace, SFMono-Regular, Menlo, monospace`.
 
-**Rules:** serif is display only (≥28px). Never set body copy, UI labels, or form fields in serif. Never use Instrument Serif below 28px. Mono is never used for paragraphs — only short meta strings.
+**Rules:** condensed sans is display only (≥28px). Never set body copy, UI labels, or form fields in Roboto Condensed. Never use Roboto Condensed below 28px. Mono is never used for paragraphs — only short meta strings.
 
-**Delivery:** self-host via `@fontsource/instrument-serif`, `@fontsource-variable/inter-tight`, `@fontsource-variable/jetbrains-mono`; `font-display: swap`; preload the two faces used in the first viewport. No `fonts.googleapis.com` request.
+**Delivery:** self-host via `@fontsource/roboto-condensed`, `@fontsource/roboto`, `@fontsource/roboto-mono`; `font-display: swap`; preload the two faces used in the first viewport. No `fonts.googleapis.com` request.
 
 ### Hierarchy rules
 
 - Exactly one `h1`; section `h2`s are unchanged in text and order.
 - Display headings get `text-wrap: balance` and a measure of 18ch–24ch. Leads/body get `text-wrap: pretty`.
 - **Measure:** body `max-width: 66ch`, lead `48ch`, project description `58ch`. Never full container width.
-- H2 blocks sit in an asymmetric lockup: mono kicker above, serif heading left (cols 1–8), optional link/CTA right (cols 10–12), aligned to the same baseline rule.
-- Tabular numerals only inside the workflow/meta rail. Display numerals are proportional serif.
-- Italic serif may emphasize a phrase inside H1/H2 by styling only — never by rewording. At most once per page.
+- H2 blocks sit on a full-width hairline: condensed heading left (cols 1–8) and optional link/CTA right (cols 9–12), aligned to the same baseline rule. Never repeat the heading in a kicker.
+- Tabular numerals only inside the workflow/meta rail. Display numerals are proportional Roboto Condensed.
+- Italic condensed may emphasize a phrase inside H1/H2 by styling only — never by rewording. At most once per page.
 - No all-caps body text. Uppercase is reserved for `--text-label` and the badge.
 
 ---
@@ -410,7 +410,7 @@ Fallbacks: `Georgia, 'Times New Roman', serif` / `system-ui, -apple-system, 'Seg
 
 | Token | px | Typical use |
 |---|---|---|
-| `--space-3xs` | 4 | icon-to-label, rule-to-kicker |
+| `--space-3xs` | 4 | icon-to-label, rule-to-heading |
 | `--space-2xs` | 8 | inline gaps, badge padding-y |
 | `--space-xs` | 12 | list item gap, meta rows |
 | `--space-sm` | 16 | paragraph gap, control gap |
@@ -429,6 +429,7 @@ Semantic:
 ```
 --section-y: clamp(5rem, 9vw, 9.5rem);     /* 80 → 152px */
 --page-x:    clamp(1.25rem, 5vw, 4.5rem);  /* 20 → 72px */
+--section-inset: clamp(0.75rem, 1.5vw, 1.5rem); /* content inset inside rules */
 --stack-sm:  clamp(1rem, 1.6vw, 1.5rem);
 --stack-md:  clamp(1.5rem, 2.6vw, 2.5rem);
 --stack-lg:  clamp(2.5rem, 5vw, 4.5rem);
@@ -442,8 +443,8 @@ Semantic:
 
 - Container max **1360px**, centered, with `--page-x` padding.
 - **12-column grid**, gutter `clamp(16px, 2vw, 28px)`.
-- Full-bleed allowed only for: the ink portfolio field, section hairlines, the hero's index rail, and the footer.
-- A single 1px hairline may run at `--page-x` from hero to footer, holding the section kickers aligned.
+- Full-bleed allowed only for: the ink portfolio field, section hairlines, the hero's meta rail, and the footer.
+- A single 1px hairline may run at `--page-x` from hero to footer, holding the section headings aligned.
 
 ### Asymmetry contract
 
@@ -451,11 +452,11 @@ Every content section must use an offset, never a centered stack.
 
 | Section | Composition |
 |---|---|
-| **Hero** | H1 cols 1–9 (serif, 3 lines max at desktop). Right rail cols 10–12: mono kicker `01 — Introduction`, then lead, then the ember CTA. Rail top-aligns with the H1 cap height, not the block top. |
-| **Core Services** | Kicker rail left (cols 1–2), heading cols 3–8, subtitle cols 9–12 baseline-aligned to the heading. Below: 4 ledger rows, each `index (1 col) · title (4 cols) · description (5 cols) · arrow (1 col)`, separated by hairlines. Row hover paints a 2px ember rule on the left edge. |
-| **Featured Portfolio** | Full-bleed indigo field. Kicker and heading in paper. Two spreads — `7/5` split, image plate on the alternating side, text block vertically centered. Text block: badge (amber) → serif H3 → description → 3-item benefit list with hairline ticks → outline CTA. Image plate: 4:3 frame, 1px `rgba(250,247,241,.16)` border, no radius, screenshot cropped to top. |
-| **Professional Workflow** | Kicker + heading on paper. 4 steps in a `2×2` matrix of open spans (no boxes): oversized serif `01`–`04` in `indigo-200`, title `--text-title`, description `--text-body`, separated by one vertical hairline down the centre and one horizontal hairline per row. |
-| **About Me** | Portrait left (cols 1–5, 4:5 crop, square corners, 1px border, no neumorphic shadow). Right (cols 7–12): kicker, serif quote with a hanging opening quote mark, bio at 66ch, then a hairline-topped contact row (`Email:` mono label + mail link with arrow). |
+| **Hero** | H1 cols 1–9 (condensed, 3–4 lines at desktop). Right rail cols 10–12: lead, then the ember CTA. Rail top-aligns with the H1 cap height, not the block top. |
+| **Core Services** | Heading on the full-width top hairline, cols 1–8, subtitle cols 9–12 baseline-aligned to the heading. Rules run to the container edge; heading and row content share the same `--section-inset`. Below: 4 ledger rows, each `title (6 cols) · description (4 cols) · arrow (2 cols)`, separated by hairlines. Row hover paints a 2px ember rule on the left edge. |
+| **Featured Portfolio** | Full-bleed indigo field. Kicker and heading in paper. Two spreads — `7/5` split, image plate on the alternating side, text block vertically centered. Text block: badge (amber) → condensed H3 → description → 3-item benefit list with hairline ticks → outline CTA. Image plate: 4:3 frame, 1px `rgba(250,247,241,.16)` border, no radius, screenshot cropped to top. |
+| **Professional Workflow** | Kicker + heading on paper. 4 steps in a `2×2` matrix of open spans (no boxes): oversized condensed `01`–`04` in `indigo-200`, title `--text-title`, description `--text-body`, separated by one vertical hairline down the centre and one horizontal hairline per row. |
+| **About Me** | Portrait left (cols 1–5, 4:5 crop, square corners, 1px border, no neumorphic shadow). Right (cols 7–12): kicker, condensed quote with a hanging opening quote mark, bio at 66ch, then a hairline-topped contact row (`Email:` mono label + mail link with arrow). |
 | **Footer** | `indigo-950` ground. Single row: wordmark left, `© 2026 Fadhil. All rights reserved.` right, and the email as a quiet inverse link. ~160px desktop. |
 
 No new sections are introduced. The contact affordance reuses the existing `Schedule a Discussion` label inside the About block and the header `Contact`.
@@ -540,24 +541,23 @@ Inline links are `indigo-600`, underlined at `1px` with `text-underline-offset: 
 
 Nav links: `--text-label`, mono, uppercase, `ink-muted`; hover/active `ink` with a 2px ember underline scaling from left, 200ms.
 
-### Section kicker + heading lockup
+### Section heading lockup
 
 ```
-<span class="kicker">02 — Core Services</span>   /* mono 12px, 0.14em, ink-muted */
-<h2 class="section-title">Core Services</h2>       /* serif display-l */
+<h2 class="section-title">Core Services</h2>       /* condensed display-l */
 <p class="section-sub">…</p>                       /* lead, muted, 48ch */
 ```
 
-The kicker sits on a top hairline spanning the grid; numerals are `aria-hidden`. On ink, the kicker is `amber-400`.
+The heading sits below a top hairline spanning the grid. Do not repeat the heading in a kicker. On ink, accent rules use `amber-400`.
 
 ### Service ledger row
 
-No card. Row structure: `03 / Custom Internal Systems / Bespoke applications… / →`. Top and bottom 1px hairlines, `--space-xl` vertical padding, grid-aligned. Hover/focus-within: background `paper-0`, left edge 2px ember, arrow drifts right. The entire row is the link target (when a link exists) with a visible focus ring. Icons: inline 24px hairline SVG at `1.25` stroke, `aria-hidden` — gear, bolt, chart, link.
+No card. Row structure: `Custom Internal Systems / Bespoke applications… / →`. Top and bottom 1px hairlines, `--space-xl` vertical padding, and `--section-inset` horizontal padding so content never touches the rule edges. Grid-aligned. Hover/focus-within: background `paper-0`, left edge 2px ember, arrow drifts right. The entire row is the link target (when a link exists) with a visible focus ring. Icons: inline 24px hairline SVG at `1.25` stroke, `aria-hidden` — gear, bolt, chart, link.
 
 ### Project spread
 
 - Ground: `indigo-900`; text `paper-25`; muted text `ink-inverse-muted`.
-- Title: serif `--text-display-m` (30–48px), max 20ch.
+- Title: condensed `--text-display-m` (30–48px), max 20ch.
 - Badge `Case Study`: amber fill, ink text, `--text-label`, radius 2px, padding `6px 10px`.
 - Benefit list: no ✓ glyphs. Each item gets a 1px top hairline and a mono index (`01`–`03`) or a 16px ember tick. Items at `--text-body`, `--space-sm` apart.
 - Image plate: no radius, 1px inverse hairline, `aspect-ratio: 4/3`, `object-fit: cover; object-position: top center`, inner 1px inset rule. On hover the image scales to `1.03` over 700ms `ease-out-expo`; the plate never moves.
@@ -565,7 +565,7 @@ No card. Row structure: `03 / Custom Internal Systems / Bespoke applications… 
 
 ### Workflow step
 
-Open layout, no container: `01` in serif at `clamp(3rem, 4vw, 4.5rem)` at 25% opacity; below it title `--text-title`, description `--text-body` at 42ch. A vertical hairline separates columns; horizontal hairlines separate rows. Steps are not links.
+Open layout, no container: `01` in condensed at `clamp(3rem, 4vw, 4.5rem)` at 25% opacity; below it title `--text-title`, description `--text-body` at 42ch. A vertical hairline separates columns; horizontal hairlines separate rows. Steps are not links.
 
 ### Portrait and media
 
@@ -575,15 +575,15 @@ Open layout, no container: `01` in serif at `clamp(3rem, 4vw, 4.5rem)` at 25% op
 ### Header / navigation
 
 - Height 72px desktop / 64px mobile. Transparent over the hero; `paper-25` at 92% with `backdrop-filter: blur(12px)` and a bottom hairline once scrolled.
-- Wordmark `Fadhil` in serif 24px.
+- Wordmark `Fadhil` in condensed 24px.
 - Desktop nav right-aligned, then `Contact` primary button.
 - Language switch `ID` / `EN` as `--text-label` in a 1px box; it is a link, not a button.
-- Mobile: full-height drawer from the right on `indigo-900`, paper text, oversized serif nav items, `Contact` at the bottom, 44×44 close button. No `alert()`. Focus trap, `Esc` closes, `aria-expanded` on the trigger, body scroll lock.
+- Mobile: full-height drawer from the right on `indigo-900`, paper text, oversized condensed nav items, `Contact` at the bottom, 44×44 close button. No `alert()`. Focus trap, `Esc` closes, `aria-expanded` on the trigger, body scroll lock.
 - Active section tracked with `IntersectionObserver`; the current item gets the ember underline.
 
 ### Footer
 
-`indigo-950`, `--space-2xl` padding, serif wordmark, division hairline, copyright `--text-body-s` in `ink-inverse-muted`, email in paper with ember underline.
+`indigo-950`, `--space-2xl` padding, condensed wordmark, division hairline, copyright `--text-body-s` in `ink-inverse-muted`, email in paper with ember underline.
 
 ### WhatsApp FAB
 
@@ -599,10 +599,10 @@ Open layout, no container: `01` in serif at `clamp(3rem, 4vw, 4.5rem)` at 25% op
 
 ### Do
 
-- **Do** anchor every section on the 12-column grid with an asymmetric offset and a mono kicker on a hairline.
+- **Do** anchor every section on the 12-column grid with a full-width opening hairline and no repeated heading kicker.
 - **Do** keep paper + ink ≥ 85% of every viewport and confine ember to a single element per view.
 - **Do** use `ink` text on ember fills (5.63:1) and `amber-400` for focus on ink grounds (10.71:1).
-- **Do** set display copy in Instrument Serif at 28px or larger, and everything functional in Inter Tight.
+- **Do** set display copy in Roboto Condensed at 28px or larger, and everything functional in Roboto.
 - **Do** express hierarchy with scale, measure, and rules rather than boxes and shadows.
 - **Do** keep body measure at 66ch and section rhythm above the heading.
 - **Do** preserve every frozen string exactly, including Indonesian copy on `/id/`.
@@ -638,8 +638,8 @@ Open layout, no container: `01` in serif at `clamp(3rem, 4vw, 4.5rem)` at 25% op
 
 ## Approval & Open Decisions
 
-- [ ] Editorial serif + warm paper + indigo/ember direction accepted
-- [ ] Instrument Serif / Inter Tight / JetBrains Mono accepted (or substitution requested)
+- [ ] Editorial condensed + warm paper + indigo/ember direction accepted
+- [ ] Roboto Condensed / Roboto / Roboto Mono accepted (or substitution requested)
 - [ ] Section compositions accepted (especially the ink portfolio spread)
 - [ ] Accent policy accepted (ember ≤5%, never as text on light)
 - [ ] Removal of card grids, card shadows, and the neumorphic portrait shadow accepted

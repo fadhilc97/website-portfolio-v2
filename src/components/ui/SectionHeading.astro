@@ -2,25 +2,37 @@
 import Kicker from "./Kicker.astro";
 
 interface Props {
-  index: string;
+  index?: string;
   title: string;
   tone?: "paper" | "deep";
+  showKicker?: boolean;
   class?: string;
 }
 
-const { index, title, tone = "paper", class: className } = Astro.props;
+const {
+  index,
+  title,
+  tone = "paper",
+  showKicker = true,
+  class: className,
+} = Astro.props;
 ---
 
 <header
   class:list={[
     "section-heading",
     tone === "deep" && "section-heading--deep",
+    !showKicker && "section-heading--no-kicker",
     className,
   ]}
 >
-  <div class="section-heading__rail">
-    <Kicker index={index} label={title} tone={tone} />
-  </div>
+  {
+    showKicker && (
+      <div class="section-heading__rail">
+        <Kicker index={index} label={title} tone={tone} />
+      </div>
+    )
+  }
   <div class="section-heading__title">
     <h2>{title}</h2>
   </div>
@@ -51,6 +63,10 @@ const { index, title, tone = "paper", class: className } = Astro.props;
   .section-heading__aside :global(p) {
     max-width: var(--measure-lead);
     margin: 0;
+  }
+
+  .section-heading--no-kicker {
+    padding-inline: var(--section-inset);
   }
 
   .section-heading--deep {
@@ -99,6 +115,10 @@ const { index, title, tone = "paper", class: className } = Astro.props;
 
     .section-heading__title {
       grid-column: 3 / 9;
+    }
+
+    .section-heading--no-kicker .section-heading__title {
+      grid-column: 1 / 9;
     }
 
     .section-heading__aside {

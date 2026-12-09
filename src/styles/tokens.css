@@ -90,11 +90,9 @@
      Typography — families
      ------------------------------------------------------------------------ */
 
-  --font-display: "Instrument Serif", Georgia, "Times New Roman", serif;
-  --font-ui: "Inter Tight Variable", "Inter Tight", system-ui, -apple-system,
-    "Segoe UI", sans-serif;
-  --font-mono: "JetBrains Mono Variable", "JetBrains Mono", ui-monospace,
-    SFMono-Regular, Menlo, monospace;
+  --font-display: "Roboto Condensed", "Arial Narrow", system-ui, sans-serif;
+  --font-ui: "Roboto", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono: "Roboto Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
 
   --weight-regular: 400;
   --weight-medium: 500;
@@ -170,6 +168,8 @@
   /* Semantic spacing */
   --section-y: clamp(5rem, 9vw, 9.5rem);
   --page-x: clamp(1.25rem, 5vw, 4.5rem);
+  /* Inset that keeps section content clear of the rule edges. */
+  --section-inset: clamp(0.75rem, 1.5vw, 1.5rem);
   --stack-sm: clamp(1rem, 1.6vw, 1.5rem);
   --stack-md: clamp(1.5rem, 2.6vw, 2.5rem);
   --stack-lg: clamp(2.5rem, 5vw, 4.5rem);

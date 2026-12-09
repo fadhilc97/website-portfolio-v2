@@ -1,8 +1,8 @@
 ---
 import "../styles/global.css";
 
-import instrumentSerifUrl from "@fontsource/instrument-serif/files/instrument-serif-latin-400-normal.woff2?url";
-import interTightUrl from "@fontsource-variable/inter-tight/files/inter-tight-latin-wght-normal.woff2?url";
+import robotoCondensedUrl from "@fontsource/roboto-condensed/files/roboto-condensed-latin-400-normal.woff2?url";
+import robotoUrl from "@fontsource/roboto/files/roboto-latin-400-normal.woff2?url";
 
 import SiteHeader from "../components/SiteHeader.astro";
 import SiteFooter from "../components/SiteFooter.astro";
@@ -32,14 +32,14 @@ const {
     <link rel="icon" href="/favicon.ico" />
     <link
       rel="preload"
-      href={instrumentSerifUrl}
+      href={robotoCondensedUrl}
       as="font"
       type="font/woff2"
       crossorigin="anonymous"
     />
     <link
       rel="preload"
-      href={interTightUrl}
+      href={robotoUrl}
       as="font"
       type="font/woff2"
       crossorigin="anonymous"

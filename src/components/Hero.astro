@@ -1,0 +1,151 @@
+---
+import { en } from "../i18n/en";
+import { site } from "../data/site";
+import Button from "./ui/Button.astro";
+
+interface Props {
+  title?: string;
+  lead?: string;
+  cta?: string;
+  href?: string;
+}
+
+const {
+  title = en.hero.title,
+  lead = en.hero.lead,
+  cta = en.hero.cta,
+  href = site.contact.href,
+} = Astro.props;
+---
+
+<section id="hero" class="hero">
+  <div class="container hero__inner">
+    <h1 class="hero__title">{title}</h1>
+
+    <div class="hero__rail">
+      <p class="hero__lead t-lead">{lead}</p>
+
+      <div class="hero__cta">
+        <Button href={href} variant="primary" size="lg">{cta}</Button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .hero {
+    padding-top: calc(var(--header-height-mobile) + var(--space-3xl));
+    padding-bottom: var(--space-5xl);
+  }
+
+  .hero__inner {
+    display: grid;
+    gap: var(--stack-md);
+  }
+
+  .hero__title {
+    max-width: 24ch;
+    /* Cap the desktop display size so the masthead stays within the 96–128px range. */
+    font-size: min(var(--text-display-xl), 7rem);
+  }
+
+  .hero__rail {
+    display: grid;
+    gap: var(--space-md);
+    align-content: start;
+  }
+
+  .hero__lead {
+    max-width: 100%;
+    color: var(--color-text-muted);
+  }
+
+  .hero__cta {
+    justify-self: start;
+  }
+
+  @media (min-width: 768px) {
+    .hero {
+      padding-top: calc(var(--header-height-mobile) + var(--space-5xl));
+      padding-bottom: var(--space-5xl);
+    }
+
+    .hero__inner {
+      grid-template-columns: repeat(8, minmax(0, 1fr));
+      column-gap: var(--grid-gutter);
+      row-gap: var(--space-3xl);
+    }
+
+    .hero__title {
+      grid-column: 1 / -1;
+    }
+
+    .hero__rail {
+      grid-column: 1 / -1;
+      grid-template-columns: minmax(0, 1fr) auto;
+      column-gap: var(--space-3xl);
+      row-gap: var(--space-sm);
+      align-items: end;
+    }
+
+    .hero__lead {
+      grid-column: 1;
+    }
+
+    .hero__cta {
+      grid-column: 2;
+      align-self: end;
+    }
+  }
+
+  @media (min-width: 1024px) {
+    .hero {
+      padding-top: calc(var(--header-height) + var(--space-6xl));
+      padding-bottom: var(--space-6xl);
+    }
+
+    .hero__inner {
+      grid-template-columns: repeat(12, minmax(0, 1fr));
+      column-gap: var(--grid-gutter);
+      row-gap: 0;
+      align-items: start;
+    }
+
+    .hero__title {
+      grid-column: 1 / 9;
+    }
+
+    .hero__rail {
+      display: grid;
+      grid-column: 9 / 13;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-md);
+      padding-top: clamp(4px, 0.9vw, 14px);
+    }
+
+    .hero__lead,
+    .hero__cta {
+      grid-row: auto;
+      grid-column: 1;
+    }
+
+    .hero__cta {
+      justify-self: start;
+    }
+  }
+
+  @media (min-width: 1280px) {
+    .hero {
+      padding-top: calc(var(--header-height) + var(--space-7xl));
+      padding-bottom: var(--space-7xl);
+    }
+
+    .hero__title {
+      grid-column: 1 / 10;
+    }
+
+    .hero__rail {
+      grid-column: 10 / 13;
+    }
+  }
+</style>

@@ -20,12 +20,8 @@ import { site } from "../data/site";
     background-color: var(--indigo-950);
     color: var(--color-text-inverse);
     padding-block: var(--space-2xl);
-  }
-
-  @media (max-width: 479px) {
-    .site-footer {
-      padding-bottom: calc(var(--space-2xl) + 72px);
-    }
+    /* Reserve the fixed WhatsApp FAB's corner so the copyright never sits beneath it. */
+    padding-bottom: calc(var(--space-2xl) + 56px);
   }
 
   .site-footer__inner {
@@ -69,7 +65,7 @@ import { site } from "../data/site";
 
   @media (min-width: 1024px) {
     .site-footer {
-      padding-block: var(--space-3xl);
+      padding-top: var(--space-3xl);
     }
   }
 
