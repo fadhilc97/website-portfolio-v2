@@ -63,4 +63,29 @@ export const en = {
       },
     ],
   },
+  workflow: {
+    title: "Professional Workflow",
+    items: [
+      {
+        title: "Discovery & Analysis",
+        description:
+          "In-depth discussions to map out your current business workflows.",
+      },
+      {
+        title: "Architecture & Design",
+        description:
+          "Designing an intuitive system blueprint that is easy for your staff to use.",
+      },
+      {
+        title: "Development & Testing",
+        description:
+          "Coding with industry standards that are stable, secure, and production-ready.",
+      },
+      {
+        title: "Handover & Support",
+        description:
+          "System training and post-release technical support to ensure a smooth transition.",
+      },
+    ],
+  },
 } as const;

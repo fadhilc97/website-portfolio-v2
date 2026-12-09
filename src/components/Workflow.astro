@@ -1,0 +1,105 @@
+---
+import { en } from "../i18n/en";
+import SectionHeading from "./ui/SectionHeading.astro";
+
+const { title, items } = en.workflow;
+---
+
+<section id="workflow" class="workflow">
+  <div class="container">
+    <SectionHeading title={title} showKicker={false} />
+
+    <ol class="workflow__list" role="list">
+      {
+        items.map((item, i) => (
+          <li class="step">
+            <span class="step__index" aria-hidden="true">
+              {String(i + 1).padStart(2, "0")}
+            </span>
+
+            <div class="step__body">
+              <h3 class="step__title">{item.title}</h3>
+              <p class="step__desc">{item.description}</p>
+            </div>
+          </li>
+        ))
+      }
+    </ol>
+  </div>
+</section>
+
+<style>
+  .workflow {
+    padding-block: var(--section-y);
+  }
+
+  .workflow__list {
+    display: grid;
+    margin-top: var(--stack-lg);
+    padding: 0 var(--section-inset);
+    border-bottom: 1px solid var(--color-border);
+    list-style: none;
+  }
+
+  .step {
+    display: grid;
+    align-content: start;
+    gap: var(--space-sm);
+    padding: var(--space-xl) 0;
+    border-top: 1px solid var(--color-border);
+  }
+
+  .step__index {
+    color: var(--indigo-200);
+    font-family: var(--font-display);
+    font-size: var(--text-numeral);
+    font-weight: var(--weight-regular);
+    font-variant-numeric: tabular-nums;
+    line-height: var(--leading-numeral);
+    letter-spacing: var(--tracking-numeral);
+  }
+
+  .step__body {
+    display: grid;
+    gap: var(--space-2xs);
+  }
+
+  .step__title {
+    max-width: 24ch;
+    margin: 0;
+    color: var(--color-heading);
+    font-family: var(--font-ui);
+    font-size: var(--text-title);
+    font-weight: var(--weight-semibold);
+    line-height: var(--leading-title);
+    letter-spacing: var(--tracking-title);
+  }
+
+  .step__desc {
+    max-width: 42ch;
+    margin: 0;
+    color: var(--color-text-muted);
+    font-size: var(--text-body);
+    line-height: var(--leading-body);
+  }
+
+  @media (min-width: 768px) {
+    .workflow__list {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      grid-auto-rows: 1fr;
+    }
+
+    .step {
+      padding-block: var(--space-2xl);
+    }
+
+    .step:nth-child(odd) {
+      padding-right: var(--space-2xl);
+    }
+
+    .step:nth-child(even) {
+      padding-left: var(--space-2xl);
+      border-left: 1px solid var(--color-border);
+    }
+  }
+</style>
