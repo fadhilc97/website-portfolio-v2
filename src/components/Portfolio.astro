@@ -1,11 +1,16 @@
 ---
 import { Image } from "astro:assets";
-import { en } from "../i18n/en";
-import { projects } from "../data/projects";
+import { defaultLang, getTranslations, type Lang } from "../i18n";
+import { projectImages } from "../data/projects";
 import SectionHeading from "./ui/SectionHeading.astro";
 import Button from "./ui/Button.astro";
 
-const { title, badge, cta } = en.portfolio;
+interface Props {
+  lang?: Lang;
+}
+
+const { lang = defaultLang } = Astro.props;
+const { title, badge, cta, projects } = getTranslations(lang).portfolio;
 ---
 
 <section id="portfolio" class="portfolio surface-deep">
@@ -22,7 +27,7 @@ const { title, badge, cta } = en.portfolio;
             <figure class="spread__media">
               <div class="spread__frame">
                 <Image
-                  src={project.image}
+                  src={projectImages[i] ?? projectImages[0]}
                   alt={project.imageAlt}
                   widths={[480, 720, 960, 1280]}
                   sizes="(min-width: 1024px) 56vw, 100vw"

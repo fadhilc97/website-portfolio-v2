@@ -1,17 +1,37 @@
 ---
+import {
+  defaultLang,
+  getLocalizedPath,
+  getTranslations,
+  type Lang,
+} from "../i18n";
 import { site } from "../data/site";
 import Button from "./ui/Button.astro";
 import MobileDrawer from "./MobileDrawer.astro";
+
+interface Props {
+  lang?: Lang;
+}
+
+const { lang = defaultLang } = Astro.props;
+const t = getTranslations(lang);
+const homeHref = getLocalizedPath(lang);
+const nav = site.nav.map((item) => ({ ...item, label: t.nav[item.key] }));
+const languageSwitch = {
+  label: t.languageSwitch.label,
+  href: getLocalizedPath(t.languageSwitch.hrefLang),
+  hrefLang: t.languageSwitch.hrefLang,
+};
 ---
 
 <header class="site-header" data-site-header>
   <div class="container site-header__inner">
-    <a class="wordmark" href="/">Fadhil</a>
+    <a class="wordmark" href={homeHref}>{site.name}</a>
 
     <nav class="site-nav" aria-label="Primary">
       <ul class="site-nav__list">
         {
-          site.nav.map((item) => (
+          nav.map((item) => (
             <li>
               <a class="site-nav__link" href={item.href} data-nav-link>
                 {item.label}
@@ -22,11 +42,11 @@ import MobileDrawer from "./MobileDrawer.astro";
         <li>
           <a
             class="lang-switch"
-            href={site.languageSwitch.href}
-            hrefLang={site.languageSwitch.hrefLang}
-            lang={site.languageSwitch.hrefLang}
+            href={languageSwitch.href}
+            hrefLang={languageSwitch.hrefLang}
+            lang={languageSwitch.hrefLang}
           >
-            {site.languageSwitch.label}
+            {languageSwitch.label}
           </a>
         </li>
       </ul>
@@ -37,7 +57,7 @@ import MobileDrawer from "./MobileDrawer.astro";
         arrow={false}
         class="site-nav__contact"
       >
-        {site.contact.label}
+        {t.contact}
       </Button>
     </nav>
 
@@ -56,9 +76,10 @@ import MobileDrawer from "./MobileDrawer.astro";
 </header>
 
 <MobileDrawer
-  nav={site.nav}
-  contact={site.contact}
-  languageSwitch={site.languageSwitch}
+  nav={nav}
+  contact={{ ...site.contact, label: t.contact }}
+  languageSwitch={languageSwitch}
+  homeHref={homeHref}
 />
 
 <style>

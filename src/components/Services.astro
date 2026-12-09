@@ -1,8 +1,13 @@
 ---
-import { en } from "../i18n/en";
+import { defaultLang, getTranslations, type Lang } from "../i18n";
 import SectionHeading from "./ui/SectionHeading.astro";
 
-const { title, subtitle, items } = en.services;
+interface Props {
+  lang?: Lang;
+}
+
+const { lang = defaultLang } = Astro.props;
+const { title, subtitle, items } = getTranslations(lang).services;
 const iconOrder = ["gear", "bolt", "chart", "link"] as const;
 ---
 

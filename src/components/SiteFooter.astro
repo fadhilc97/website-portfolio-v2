@@ -1,16 +1,31 @@
 ---
+import {
+  defaultLang,
+  getLocalizedPath,
+  getTranslations,
+  type Lang,
+} from "../i18n";
 import { site } from "../data/site";
+
+interface Props {
+  lang?: Lang;
+}
+
+const { lang = defaultLang } = Astro.props;
+const t = getTranslations(lang);
 ---
 
 <footer class="site-footer surface-deep">
   <div class="container site-footer__inner">
-    <a class="site-footer__wordmark" href="/">{site.name}</a>
+    <a class="site-footer__wordmark" href={getLocalizedPath(lang)}>
+      {site.name}
+    </a>
 
     <a class="site-footer__email" href={`mailto:${site.email}`}>
       {site.email}
     </a>
 
-    <p class="site-footer__copy">{site.footer.copyright}</p>
+    <p class="site-footer__copy">{t.footer.copyright}</p>
   </div>
 </footer>
 

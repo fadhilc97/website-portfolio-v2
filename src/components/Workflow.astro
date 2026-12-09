@@ -1,8 +1,13 @@
 ---
-import { en } from "../i18n/en";
+import { defaultLang, getTranslations, type Lang } from "../i18n";
 import SectionHeading from "./ui/SectionHeading.astro";
 
-const { title, items } = en.workflow;
+interface Props {
+  lang?: Lang;
+}
+
+const { lang = defaultLang } = Astro.props;
+const { title, items } = getTranslations(lang).workflow;
 ---
 
 <section id="workflow" class="workflow">

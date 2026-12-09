@@ -1,11 +1,16 @@
 ---
 import { Image } from "astro:assets";
 import portrait from "../assets/about/professional-profile.png";
-import { en } from "../i18n/en";
+import { defaultLang, getTranslations, type Lang } from "../i18n";
 import { site } from "../data/site";
 import SectionHeading from "./ui/SectionHeading.astro";
 
-const { title, quote, bio, emailLabel } = en.about;
+interface Props {
+  lang?: Lang;
+}
+
+const { lang = defaultLang } = Astro.props;
+const { title, quote, bio, emailLabel } = getTranslations(lang).about;
 ---
 
 <section id="about" class="about">

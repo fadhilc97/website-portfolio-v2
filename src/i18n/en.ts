@@ -1,4 +1,19 @@
 export const en = {
+  meta: {
+    title: "Fadhil | Senior Software Engineer Portfolio",
+    description:
+      "Professional Portfolio Website of a Senior Software Engineer with 6+ years of experience. Building custom digital systems aligned with your business workflows.",
+  },
+  nav: {
+    services: "Services",
+    portfolio: "Portfolio",
+    workflow: "Workflow",
+    about: "About Me",
+  },
+  contact: "Contact",
+  whatsappLabel: "Chat on WhatsApp",
+  languageSwitch: { label: "ID", hrefLang: "id" },
+  footer: { copyright: "© 2026 Fadhil. All rights reserved." },
   hero: {
     title:
       "Building Custom Digital Systems Aligned with Your Business Workflows",
@@ -47,19 +62,6 @@ export const en = {
         ],
         href: "https://readiness.incit.org",
         imageAlt: "Screenshot Project Readiness Index",
-      },
-      {
-        title:
-          "Residential Management Digitalization: Custom System for Rental Property Transactions",
-        description:
-          "This custom system helps automate records, making business operations more organized and transparent.",
-        benefits: [
-          "Real-time tracking of assets and room availability.",
-          "Centrally manage tenant information.",
-          "Automate payment history records to prevent calculation errors.",
-        ],
-        href: "https://kost-app.fadhildev.com",
-        imageAlt: "Screenshot Project Residential App",
       },
     ],
   },

@@ -5,9 +5,10 @@ interface Props {
   nav: readonly { label: string; href: string }[];
   contact: { label: string; href: string };
   languageSwitch: { label: string; href: string; hrefLang: string };
+  homeHref: string;
 }
 
-const { nav, contact, languageSwitch } = Astro.props;
+const { nav, contact, languageSwitch, homeHref } = Astro.props;
 ---
 
 <dialog
@@ -17,7 +18,7 @@ const { nav, contact, languageSwitch } = Astro.props;
   aria-label="Menu"
 >
   <div class="drawer__top">
-    <a class="drawer__wordmark" href="/">Fadhil</a>
+    <a class="drawer__wordmark" href={homeHref}>Fadhil</a>
     <button
       class="drawer__close"
       type="button"

@@ -1,9 +1,10 @@
 ---
-import { en } from "../i18n/en";
+import { defaultLang, getTranslations, type Lang } from "../i18n";
 import { site } from "../data/site";
 import Button from "./ui/Button.astro";
 
 interface Props {
+  lang?: Lang;
   title?: string;
   lead?: string;
   cta?: string;
@@ -11,22 +12,27 @@ interface Props {
 }
 
 const {
-  title = en.hero.title,
-  lead = en.hero.lead,
-  cta = en.hero.cta,
+  lang = defaultLang,
+  title,
+  lead,
+  cta,
   href = site.contact.href,
 } = Astro.props;
+
+const t = getTranslations(lang);
 ---
 
 <section id="hero" class="hero">
   <div class="container hero__inner">
-    <h1 class="hero__title">{title}</h1>
+    <h1 class="hero__title">{title ?? t.hero.title}</h1>
 
     <div class="hero__rail">
-      <p class="hero__lead t-lead">{lead}</p>
+      <p class="hero__lead t-lead">{lead ?? t.hero.lead}</p>
 
       <div class="hero__cta">
-        <Button href={href} variant="primary" size="lg">{cta}</Button>
+        <Button href={href} variant="primary" size="lg">
+          {cta ?? t.hero.cta}
+        </Button>
       </div>
     </div>
   </div>

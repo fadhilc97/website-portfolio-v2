@@ -1,5 +1,13 @@
 ---
+import { defaultLang, getTranslations, type Lang } from "../i18n";
 import { site } from "../data/site";
+
+interface Props {
+  lang?: Lang;
+}
+
+const { lang = defaultLang } = Astro.props;
+const t = getTranslations(lang);
 ---
 
 <a
@@ -7,7 +15,7 @@ import { site } from "../data/site";
   href={site.whatsapp}
   target="_blank"
   rel="noopener noreferrer"
-  aria-label={site.whatsappLabel}
+  aria-label={t.whatsappLabel}
 >
   <svg
     viewBox="0 0 448 512"

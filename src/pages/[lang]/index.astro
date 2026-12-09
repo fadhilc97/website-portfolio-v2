@@ -1,0 +1,35 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import Hero from "../../components/Hero.astro";
+import Services from "../../components/Services.astro";
+import Portfolio from "../../components/Portfolio.astro";
+import Workflow from "../../components/Workflow.astro";
+import About from "../../components/About.astro";
+import {
+  defaultLang,
+  getTranslations,
+  isLang,
+  languages,
+  type Lang,
+} from "../../i18n";
+
+export function getStaticPaths() {
+  return Object.keys(languages).map((lang) => ({ params: { lang } }));
+}
+
+const { lang } = Astro.params;
+const currentLang: Lang = isLang(lang) ? lang : defaultLang;
+const t = getTranslations(currentLang);
+---
+
+<BaseLayout
+  lang={currentLang}
+  title={t.meta.title}
+  description={t.meta.description}
+>
+  <Hero lang={currentLang} />
+  <Services lang={currentLang} />
+  <Portfolio lang={currentLang} />
+  <Workflow lang={currentLang} />
+  <About lang={currentLang} />
+</BaseLayout>

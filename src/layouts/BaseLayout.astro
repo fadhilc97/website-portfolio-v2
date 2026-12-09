@@ -7,18 +7,18 @@ import robotoUrl from "@fontsource/roboto/files/roboto-latin-400-normal.woff2?ur
 import SiteHeader from "../components/SiteHeader.astro";
 import SiteFooter from "../components/SiteFooter.astro";
 import WhatsAppFab from "../components/WhatsAppFab.astro";
+import { defaultLang, getTranslations, type Lang } from "../i18n";
 
 interface Props {
   title?: string;
   description?: string;
-  lang?: string;
+  lang?: Lang;
 }
 
-const {
-  title = "Fadhil | Senior Software Engineer Portfolio",
-  description = "Professional Portfolio Website of a Senior Software Engineer with 6+ years of experience. Building custom digital systems aligned with your business workflows.",
-  lang = "en",
-} = Astro.props;
+const { title, description, lang = defaultLang } = Astro.props;
+const t = getTranslations(lang);
+const pageTitle = title ?? t.meta.title;
+const pageDescription = description ?? t.meta.description;
 ---
 
 <!doctype html>
@@ -26,7 +26,7 @@ const {
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="description" content={description} />
+    <meta name="description" content={pageDescription} />
     <meta name="theme-color" content="#FAF7F1" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="icon" href="/favicon.ico" />
@@ -45,15 +45,15 @@ const {
       crossorigin="anonymous"
     />
     <meta name="generator" content={Astro.generator} />
-    <title>{title}</title>
+    <title>{pageTitle}</title>
   </head>
   <body>
     <a class="skip-link" href="#main">Skip to content</a>
-    <SiteHeader />
+    <SiteHeader lang={lang} />
     <main id="main">
       <slot />
     </main>
-    <SiteFooter />
-    <WhatsAppFab />
+    <SiteFooter lang={lang} />
+    <WhatsAppFab lang={lang} />
   </body>
 </html>
