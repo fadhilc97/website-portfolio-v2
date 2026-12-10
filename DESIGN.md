@@ -45,7 +45,7 @@ colors:
   accent: "#FF653F"
   accent-text: "#B93D1E"
   highlight: "#FFC85C"
-  focus: "#FF653F"
+  focus: "#3730AA"
   focus-on-deep: "#FFC85C"
   selection: "#E2DFF6"
 typography:
@@ -265,7 +265,7 @@ Service titles, the two project titles/descriptions/benefit lists, all four work
 2. **Section rail** — every section opens on a full-bleed hairline; a mono kicker is optional and never repeats the heading.
 3. **Hairline service ledger** — services are four full-width horizontal rows separated by 1px rules, not four cards.
 4. **Ink spread** — the portfolio section is a full-bleed `#16115E` field with paper type and the two screenshots as framed plates; the page's one dramatic tonal break.
-5. **One accent, used like paint** — ember appears only on the primary CTA, arrow glyphs, focus rings, and the case-study badge. Nowhere as body text on light.
+5. **One accent, used like paint** — ember appears only on the primary CTA, arrow glyphs, and the case-study badge. Nowhere as body text on light. Focus rings use indigo so they stay distinct from the ember fill.
 
 **What we are deliberately not doing:** centered hero, equal-weight card grids, drop-shadowed cards, glassmorphism, gradient blobs, emoji icons, rounded-16px everything, decorative illustrations.
 
@@ -349,7 +349,7 @@ Service titles, the two project titles/descriptions/benefit lists, all four work
 --color-accent:         var(--ember-500);
 --color-accent-text:    var(--ember-700);
 --color-highlight:      var(--amber-400);
---color-focus:          var(--ember-500);
+--color-focus:          var(--indigo-600);
 --color-focus-on-deep:  var(--amber-400);
 --color-selection:      var(--indigo-100);
 ```
@@ -361,7 +361,8 @@ Service titles, the two project titles/descriptions/benefit lists, all four work
 | `#211D3A` on `#FAF7F1` | 15.09 | body — pass AAA |
 | `#16115E` on `#FAF7F1` | 15.39 | display headings — pass AAA |
 | `#5B5670` on `#FAF7F1` | 6.52 | secondary copy — pass AA |
-| `#3730AA` on `#FAF7F1` | 9.07 | links — pass AAA |
+| `#3730AA` on `#FAF7F1` | 9.07 | links, focus rings — pass AAA |
+| `#3730AA` on `#FF653F` | 3.34 | focus ring on ember CTA — pass non-text AA |
 | `#B93D1E` on `#F3EFE7` | 4.88 | accent text — pass AA |
 | `#FAF7F1` on `#16115E` | 15.39 | inverse text — pass AAA |
 | `#FFC85C` on `#16115E` | 10.71 | badge on ink — pass AAA |
@@ -507,7 +508,7 @@ No card shadow at rest, on hover, or on focus. Hover is expressed with color, ru
 ### Borders
 
 - Hairline: `1px solid var(--color-border)` on paper; `1px solid var(--color-border-on-deep)` on ink.
-- Emphasis rule: `2px solid var(--color-accent)` — used sparingly (active row, focus, underline).
+- Emphasis rule: `2px solid var(--color-accent)` — used sparingly (active row, underline).
 - Body links always keep an underline.
 
 ---
@@ -607,7 +608,7 @@ Open layout, no container: `01` in condensed at `--text-numeral` (`clamp(3rem, 4
 
 - **Do** anchor every section on the 12-column grid with a full-width opening hairline and no repeated heading kicker.
 - **Do** keep paper + ink ≥ 85% of every viewport and confine ember to a single element per view.
-- **Do** use `ink` text on ember fills (5.63:1) and `amber-400` for focus on ink grounds (10.71:1).
+- **Do** use `ink` text on ember fills (5.63:1), `indigo-600` for focus on light surfaces (9.07:1 on paper, 3.34:1 on ember), and `amber-400` for focus on ink grounds (10.71:1).
 - **Do** set display copy in Roboto Condensed at 28px or larger, and everything functional in Roboto.
 - **Do** express hierarchy with scale, measure, and rules rather than boxes and shadows.
 - **Do** keep body measure at 66ch and section rhythm above the heading.
