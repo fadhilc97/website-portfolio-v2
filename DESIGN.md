@@ -179,10 +179,6 @@ components:
     backgroundColor: "transparent"
     textColor: "{colors.ink-muted}"
     typography: "{typography.label}"
-  kicker:
-    backgroundColor: "transparent"
-    textColor: "{colors.ink-muted}"
-    typography: "{typography.label}"
   badge-case-study:
     backgroundColor: "{colors.amber-400}"
     textColor: "{colors.indigo-900}"
@@ -262,7 +258,7 @@ Service titles, the two project titles/descriptions/benefit lists, all four work
 ### Signature moves (must appear on the page)
 
 1. **Editorial masthead hero** — H1 set left in large condensed across ~9 columns, with a mono meta-rail on the right (the lead). No centered stack, no illustration.
-2. **Section rail** — every section opens on a full-bleed hairline; a mono kicker is optional and never repeats the heading.
+2. **Section rail** — every section opens on a full-bleed hairline; the heading sits directly on it, with no repeated eyebrow.
 3. **Hairline service ledger** — services are four full-width horizontal rows separated by 1px rules, not four cards.
 4. **Ink spread** — the portfolio section is a full-bleed `#16115E` field with paper type and the two screenshots as framed plates; the page's one dramatic tonal break.
 5. **One accent, used like paint** — ember appears only on the primary CTA, arrow glyphs, and the case-study badge. Nowhere as body text on light. Focus rings use indigo so they stay distinct from the ember fill.
@@ -390,7 +386,7 @@ Paper + ink ≥ 85% of any viewport. Ember ≤ 5%, amber ≤ 5%, indigo fills �
 |---|---|---|---|
 | Display | **Roboto Condensed** | 400 | H1, H2, H3, pull quote, oversized numerals |
 | Interface | **Roboto** | 400 / 500 / 600 | body, leads, buttons, labels, nav |
-| Technical | **Roboto Mono** | 400 / 500 | kickers, indices, meta, URLs, email |
+| Technical | **Roboto Mono** | 400 / 500 | labels, indices, meta, URLs, email |
 
 Fallbacks: `'Arial Narrow', system-ui, sans-serif` / `system-ui, -apple-system, 'Segoe UI', sans-serif` / `ui-monospace, SFMono-Regular, Menlo, monospace`.
 
@@ -660,7 +656,7 @@ Open layout, no container: `01` in condensed at `--text-numeral` (`clamp(3rem, 4
 ## Appendix: Build Notes (not implementation)
 
 - Tokens live in `src/styles/tokens.css` (`:root`), consumed by `src/styles/global.css`; no Tailwind unless requested.
-- Component map: `BaseLayout`, `SiteHeader`, `MobileDrawer`, `Hero`, `SectionHeading`, `Services`, `Portfolio` (project spreads), `Workflow`, `AboutBlock`, `SiteFooter`, `WhatsAppFab`, `Button`, `Kicker`.
+- Component map: `BaseLayout`, `SiteHeader`, `MobileDrawer`, `Hero`, `SectionHeading`, `Services`, `Portfolio` (project spreads), `Workflow`, `AboutBlock`, `SiteFooter`, `WhatsAppFab`, `Button`.
 - Data: `src/data/site.ts` (contact, nav), `src/data/projects.ts`, `src/i18n/{en,id}.ts` — every frozen string stored once.
 - Astro `<Image>` for the three PNGs (`project-readiness-index.png` is 2829×1472 / 1.2 MB and is the LCP risk).
 - `scroll-margin-top` replaces the JS scroll offset; the v1 `.nav-scrolled` dead class is dropped.

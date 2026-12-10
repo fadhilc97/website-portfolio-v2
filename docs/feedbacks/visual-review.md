@@ -41,7 +41,7 @@
 | 10 | **Low** | Accessibility / touch | The footer email link is 13 px mono and only ~19 px high; below the 24 px minimum target. | Add `min-height: 44px` and padding, or increase the type size. | Done |
 | 11 | **Low** | Alignment | The hero starts at `--page-x` (e.g. 112 px at 1440) while section headings/content sit at `--page-x + --section-inset` (e.g. 136 px). There are two left spines. | Either align the hero to the section spine or deliberately document the outer-chrome/inset relationship. | Done |
 | 12 | **Low** | Typography consistency | Benefit list items are `--text-body-s` (15 px) with 12 px gaps; the design system specifies `--text-body` and 16 px gaps. | Confirm the tighter treatment is intentional; otherwise promote to body size. | Done |
-| 13 | **Low** | Conversion | The lower page ends on an email link; there is no repeat of "Schedule a Discussion" in the About block, which the design notes describe as a contact affordance. | Consider reusing the existing label beside the contact row; no new copy is needed. | Todo |
+| 13 | **Low** | Conversion | The lower page ends on an email link; there is no repeat of "Schedule a Discussion" in the About block, which the design notes describe as a contact affordance. | Consider reusing the existing label beside the contact row; no new copy is needed. | Done |
 | 14 | **Low** | Code quality | `Kicker.astro` and the `index`/`rail` path in `SectionHeading` are now dead code (all sections pass `showKicker={false}`). | Remove or keep intentionally for the ID page. | Todo |
 
 ---
