@@ -83,20 +83,6 @@ const iconOrder = ["gear", "bolt", "chart", "link"] as const;
             </h3>
 
             <p class="service__desc">{item.description}</p>
-
-            <span class="service__arrow" aria-hidden="true">
-              <svg
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                stroke-width="1.25"
-                stroke-linecap="round"
-                stroke-linejoin="round"
-                focusable="false"
-              >
-                <path d="M4 12h15M13 6l6 6-6 6" />
-              </svg>
-            </span>
           </li>
         ))
       }
@@ -127,24 +113,10 @@ const iconOrder = ["gear", "bolt", "chart", "link"] as const;
     row-gap: var(--space-2xs);
     padding: var(--space-lg) var(--section-inset);
     border-top: 1px solid var(--color-border);
-    background-color: transparent;
-    transition: background-color var(--dur-base) ease;
   }
 
   .service:last-child {
     border-bottom: 1px solid var(--color-border);
-  }
-
-  .service::before {
-    content: "";
-    position: absolute;
-    inset-block: 0;
-    left: 0;
-    width: 2px;
-    background-color: var(--color-accent);
-    transform: scaleY(0);
-    transform-origin: top;
-    transition: transform var(--dur-base) var(--ease-out-expo);
   }
 
   .service__title {
@@ -167,7 +139,6 @@ const iconOrder = ["gear", "bolt", "chart", "link"] as const;
     flex: none;
     margin-top: 0.2em;
     color: var(--color-text-subtle);
-    transition: color var(--dur-base) ease;
   }
 
   .service__icon svg {
@@ -183,37 +154,6 @@ const iconOrder = ["gear", "bolt", "chart", "link"] as const;
     color: var(--color-text-muted);
     font-size: var(--text-body);
     line-height: var(--leading-body);
-  }
-
-  .service__arrow {
-    display: none;
-    color: var(--color-text-subtle);
-    transition: transform var(--dur-base) var(--ease-out-expo), color
-      var(--dur-base) ease;
-  }
-
-  .service__arrow svg {
-    width: 24px;
-    height: 24px;
-  }
-
-  @media (hover: hover) {
-    .service:hover {
-      background-color: var(--paper-0);
-    }
-
-    .service:hover::before {
-      transform: scaleY(1);
-    }
-
-    .service:hover .service__icon,
-    .service:hover .service__arrow {
-      color: var(--color-accent-text);
-    }
-
-    .service:hover .service__arrow {
-      transform: translateX(6px);
-    }
   }
 
   @media (min-width: 768px) {
@@ -248,14 +188,6 @@ const iconOrder = ["gear", "bolt", "chart", "link"] as const;
     .service__desc {
       grid-column: 7 / 11;
       padding-top: 0.35rem;
-    }
-
-    .service__arrow {
-      display: block;
-      grid-column: 11 / 13;
-      grid-row: 1;
-      justify-self: end;
-      margin-top: 0.35rem;
     }
   }
 </style>
