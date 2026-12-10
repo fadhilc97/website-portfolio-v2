@@ -3,6 +3,7 @@ import { Image } from "astro:assets";
 import portrait from "../assets/about/professional-profile.png";
 import { defaultLang, getTranslations, type Lang } from "../i18n";
 import { site } from "../data/site";
+import Button from "./ui/Button.astro";
 import SectionHeading from "./ui/SectionHeading.astro";
 
 interface Props {
@@ -10,7 +11,8 @@ interface Props {
 }
 
 const { lang = defaultLang } = Astro.props;
-const { title, quote, bio, emailLabel } = getTranslations(lang).about;
+const t = getTranslations(lang);
+const { title, quote, bio, emailLabel } = t.about;
 ---
 
 <section id="about" class="about">
@@ -54,6 +56,12 @@ const { title, quote, bio, emailLabel } = getTranslations(lang).about;
               <path d="M5 12h14M13 6l6 6-6 6" />
             </svg>
           </a>
+
+          <div class="about__cta">
+            <Button href={site.contact.href} variant="primary">
+              {t.hero.cta}
+            </Button>
+          </div>
         </div>
       </div>
     </div>
@@ -149,6 +157,11 @@ const { title, quote, bio, emailLabel } = getTranslations(lang).about;
   .about__email svg {
     flex: none;
     transition: transform var(--dur-base) var(--ease-out-expo);
+  }
+
+  .about__cta {
+    flex-basis: 100%;
+    margin-top: var(--space-2xs);
   }
 
   @media (hover: hover) {
