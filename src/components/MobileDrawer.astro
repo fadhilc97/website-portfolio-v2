@@ -64,7 +64,12 @@ const { nav, contact, languageSwitch, homeHref } = Astro.props;
     >
       {languageSwitch.label}
     </a>
-    <Button href={contact.href} variant="primary" arrow={false}>
+    <Button
+      href={contact.href}
+      variant="primary"
+      arrow={false}
+      target="_blank"
+    >
       {contact.label}
     </Button>
   </div>
