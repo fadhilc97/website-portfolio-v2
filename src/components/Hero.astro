@@ -47,6 +47,8 @@ const t = getTranslations(lang);
   .hero__inner {
     display: grid;
     gap: var(--stack-md);
+    /* Match the section spine: container inset + section inset. */
+    padding-inline: calc(var(--page-x) + var(--section-inset));
   }
 
   .hero__title {
