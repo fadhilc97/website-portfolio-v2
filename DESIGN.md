@@ -281,9 +281,9 @@ Service titles, the two project titles/descriptions/benefit lists, all four work
 |---|---|---|
 | `indigo-50` | `#F1EFFB` | selection tint, quiet chip |
 | `indigo-100` | `#E2DFF6` | hover wash on light |
-| `indigo-200` | `#C5BFED` | disabled tint, ghost numerals |
+| `indigo-200` | `#C5BFED` | disabled tint, quiet decoration |
 | `indigo-300` | `#A09ADD` | decorative rule on ink |
-| `indigo-400` | `#6C63C9` | graph/ornament only |
+| `indigo-400` | `#6C63C9` | graph/ornament, workflow numerals (4.60:1 on paper) |
 | `indigo-500` | `#4B42B8` | hover of brand fill |
 | `indigo-600` | `#3730AA` | primary action fill, links |
 | `indigo-700` | `#2C2690` | pressed state |
@@ -363,6 +363,7 @@ Service titles, the two project titles/descriptions/benefit lists, all four work
 | `#5B5670` on `#FAF7F1` | 6.52 | secondary copy — pass AA |
 | `#3730AA` on `#FAF7F1` | 9.07 | links, focus rings — pass AAA |
 | `#3730AA` on `#FF653F` | 3.34 | focus ring on ember CTA — pass non-text AA |
+| `#6C63C9` on `#FAF7F1` | 4.60 | workflow numerals — pass AA |
 | `#B93D1E` on `#F3EFE7` | 4.88 | accent text — pass AA |
 | `#FAF7F1` on `#16115E` | 15.39 | inverse text — pass AAA |
 | `#FFC85C` on `#16115E` | 10.71 | badge on ink — pass AAA |
@@ -462,7 +463,7 @@ Every content section must use an offset, never a centered stack.
 | **Hero** | H1 cols 1–9 (condensed, 3–4 lines at desktop). Right rail cols 10–12: lead, then the ember CTA. Rail top-aligns with the H1 cap height, not the block top. |
 | **Core Services** | Heading on the full-width top hairline, cols 1–8, subtitle cols 9–12 baseline-aligned to the heading. Rules run to the container edge; heading and row content share the same `--section-inset`. Below: 4 ledger rows, each `title (6 cols) · description (4 cols) · arrow (2 cols)`, separated by hairlines. Row hover paints a 2px ember rule on the left edge. |
 | **Featured Portfolio** | Full-bleed indigo field, heading in paper with no kicker. Two spreads — `7/5` split, image plate on the alternating side, text block vertically centered. Text block: badge (amber) → condensed H3 → description → 3-item benefit list with paper hairline ticks → outline CTA. Image plate: natural-aspect frame on `paper-0`, 1px `rgba(250,247,241,.16)` outer border plus a 1px inner hairline, no radius, `object-fit: contain` so the full screenshot is preserved — no cropping. |
-| **Professional Workflow** | Heading on paper with no kicker. 4 steps in a `2×2` matrix of open spans (no boxes): oversized condensed `01`–`04` in `indigo-200`, title `--text-title`, description `--text-body`, separated by one vertical hairline down the centre and one horizontal hairline per row. |
+| **Professional Workflow** | Heading on paper with no kicker. 4 steps in a `2×2` matrix of open spans (no boxes): oversized condensed `01`–`04` in `indigo-400`, title `--text-title`, description `--text-body`, separated by one vertical hairline down the centre and one horizontal hairline per row. |
 | **About Me** | Heading on paper with no kicker. Portrait left (cols 1–5, 4:5 crop, square corners, 1px border, no neumorphic shadow). Right (cols 7–12): condensed quote with a hanging opening quote mark, bio at 66ch, then a hairline-topped contact row (`Email:` mono label + mail link with arrow). |
 | **Footer** | `indigo-950` ground. Single row: wordmark left, `© 2026 Fadhil. All rights reserved.` right, and the email as a quiet inverse link. ~160px desktop. |
 
@@ -572,7 +573,7 @@ No card. Row structure: `Custom Internal Systems / Bespoke applications… / →
 
 ### Workflow step
 
-Open layout, no container: `01` in condensed at `--text-numeral` (`clamp(3rem, 4vw, 4.5rem)`) in `indigo-200`; below it title `--text-title`, description `--text-body` at 42ch. A vertical hairline separates columns; horizontal hairlines separate rows. Steps are not links.
+Open layout, no container: `01` in condensed at `--text-numeral` (`clamp(3rem, 4vw, 4.5rem)`) in `indigo-400` (4.60:1 on paper); below it title `--text-title`, description `--text-body` at 42ch. A vertical hairline separates columns; horizontal hairlines separate rows. Steps are not links. Numerals stay `aria-hidden`; the darker tone keeps the sequence perceivable for low-vision users without announcing duplicate numbering.
 
 ### Portrait and media
 
